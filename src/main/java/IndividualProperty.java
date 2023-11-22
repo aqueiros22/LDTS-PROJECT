@@ -1,9 +1,9 @@
-public class individualProperty implements MonopolyProperty{
+public class IndividualProperty implements MonopolyProperty{
     private String name;
     private int price;
     private int rent;
 
-    public individualProperty(String name, int price, int rent) {
+    public IndividualProperty(String name, int price, int rent) {
         this.name = name;
         this.price = price;
         this.rent = rent;
@@ -19,5 +19,9 @@ public class individualProperty implements MonopolyProperty{
     @Override
     public int calculateRent() {
         return rent;
+    }
+    @Override
+    public int calculatePrice(){
+        return price;
     }
 }

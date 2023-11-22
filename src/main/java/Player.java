@@ -1,4 +1,4 @@
-public class Player implements Observer{
+public class Player{
     private String name;
     private int money;
 
@@ -23,12 +23,4 @@ public class Player implements Observer{
         money += value;
     }
 
-    @Override
-    public void update(Property property, Player player) {
-
-        int rent = property.getRent();
-        pay(rent);
-        player.receivePayment(rent);
-        System.out.println(getName() + " pay $" + rent + " to " + player.getName());
-    }
 }

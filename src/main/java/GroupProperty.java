@@ -1,11 +1,11 @@
 import java.util.ArrayList;
 import java.util.List;
 
-class groupProperty implements MonopolyProperty {
+class GroupProperty implements MonopolyProperty {
     private String groupName;
     private List<MonopolyProperty> properties = new ArrayList<>();
 
-    public groupProperty(String groupName) {
+    public GroupProperty(String groupName) {
         this.groupName = groupName;
     }
 
@@ -16,9 +16,6 @@ class groupProperty implements MonopolyProperty {
     @Override
     public void displayInfo() {
         System.out.println("Property Group: " + groupName);
-        for (MonopolyProperty property : properties) {
-            property.displayInfo();
-        }
     }
 
     @Override
@@ -28,5 +25,13 @@ class groupProperty implements MonopolyProperty {
             totalRent += property.calculateRent();
         }
         return totalRent;
+    }
+    @Override
+    public int calculatePrice() {
+        int totalPrice = 0;
+        for (MonopolyProperty property : properties) {
+            totalPrice += property.calculatePrice();
+        }
+        return totalPrice;
     }
 }
