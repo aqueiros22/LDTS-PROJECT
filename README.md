@@ -65,7 +65,7 @@ O uso do padrão **composite** no nosso design atual permitiu-nos:
 
 A figura seguinte mostra o diagrama de classes, os seus relacionamentos e as operações e atributos das classes. 
 
-![image](https://github.com/FEUP-LDTS-2023/project-l03gr04/assets/145542732/45a9092d-bd94-48ff-a5c0-4153b58f7aa4)
+![image](https://github.com/FEUP-LDTS-2023/project-l03gr04/assets/145542732/b66327d7-3d08-4879-86b4-168a864ac317)
 
 #### KNOWN CODE SMELLS
 
