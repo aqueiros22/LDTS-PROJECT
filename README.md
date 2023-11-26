@@ -45,7 +45,7 @@ As classes podem ser encontradas nos seguintes ficheiros:
 
 [MonopolyProperty](https://github.com/FEUP-LDTS-2023/project-l03gr04/blob/abranch/src/main/java/MonopolyProperty.java).
 
-[IndividualProperty](https://github.com/FEUP-LDTS-2023/ project-l03gr04/blob/abranch/src/main/java/ IndividualProperty.java)
+[IndividualProperty](https://github.com/FEUP-LDTS-2023/project-l03gr04/blob/abranch/src/main/java/IndividualProperty.java)
 
 [GroupProperty](https://github.com/FEUP-LDTS-2023/project-l03gr04/blob/abranch/src/main/java/GroupProperty.java)
 
