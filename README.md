@@ -1,7 +1,8 @@
 ## LDTS_<T03><G04> - <Monopoly>
 
 Este projeto consiste no jogo Monopoly. Neste jogo de tabuleiro, os jogadores levam turnos a lançar dois dados e avançam o número de casas correspondente, sendo que cada casa pode ter diferentes comportamentos. Ao calhar num espaço de propriedade, o jogador pode comprá-la (se estiver livre e tiver dinheiro) ou terá de pagar a renda ao proprietário. Também há espaços em que o jogador terá de tirar uma carta que lhe poderá tirar ou dar dinheiro ou também fazê-lo mover para uma determinada casa, espaços que não têm nenhum comportamento especial (Free parking ou Jail no caso de ser um visitante), um espaço que o colocará noutro em específico(Go to Jail) ou um espaço que obriga o jogador a obter um Double (os dois dados caírem com a mesma face) para poder mover (In Jail). Neste jogo ganha o jogador que, dado um determinado número de voltas completas ao tabuleiro, tiver mais património e dinheiro na sua banca.
-Este projeto foi realizado por António Pereira(up202205501 – up202205501@up.pt),João Lamas(up202208948 - jomilamas@gmail.com) ) e Tiago Gonçalves(up202205081 -up202205081@up.pt).
+Este projeto foi realizado por António Pereira(up202205501 – up202205501@up.pt),João Lamas(up202208948 – jomilamas@gmail.com) ) e 
+Tiago Gonçalves(up202205081 –up202205081@up.pt).
 
 ### IMPLEMENTED FEATURES
 
