@@ -38,7 +38,7 @@ Nós aplicamos o padrão **composite**. Este permite que representemos uma hiera
 
 A figura seguinte mostra como as funções do padrão foram mapeadas para as classes de aplicação.
 
-![image](https://github.com/FEUP-LDTS-2023/project-l03gr04/assets/145542732/585d2e2b-df48-4acb-9b34-f1a6961fdd85)
+![image](https://github.com/FEUP-LDTS-2023/project-l03gr04/assets/145542732/632f7be7-d5b9-4748-bbc0-1993653ff45a)
 
 
 As classes podem ser encontradas nos seguintes ficheiros:
