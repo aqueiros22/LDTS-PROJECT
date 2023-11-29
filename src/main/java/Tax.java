@@ -7,8 +7,8 @@ public class Tax extends Special{
         this.price = 100;
     }
 
-//    public Option activate(Player player) {
-//        return new PayTaxOption(player, price);
-//    }
+    public GameOption activate(Player player, Parking parking) {
+        return new PayTaxOption(player, parking, price);
+    }
 
 }

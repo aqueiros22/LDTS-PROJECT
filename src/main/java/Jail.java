@@ -4,10 +4,9 @@ public class Jail extends Special{
         super(name);
     }
 
-//    public GameOption activate(Player player){
-//        if (player.isInJail())
-//            return new GetOutOfJailOption(player);
-//
-//        return null;
-//    }
+    public GameOption activate(Player player){
+        if (player.isInJail())
+            return new GetOutOfTheJailOption(player);
+        return null;
+    }
 }

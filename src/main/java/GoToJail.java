@@ -4,7 +4,7 @@ public class GoToJail extends Special{
         super(name);
     }
 
-//    public void activate(Player player){
-//        player.goToJail();
-//    }
+    public void activate(Player player){
+        player.goToJail();
+    }
 }
