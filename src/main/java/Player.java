@@ -2,9 +2,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Player{
+    static int jail_price = 100;
     private String name;
     private int money;
     private List<IndividualProperty> ownedProperties;
+    private boolean inJail = false;
+    private int jailCount = 0;
 
     public Player(String name) {
         this.name = name;
@@ -33,5 +36,27 @@ public class Player{
     }
     public void addPlayerProperty(IndividualProperty property){
         ownedProperties.add(property);
+    }
+    public boolean InJail(){
+        jailCount--;
+        if (jailCount < 0){
+            inJail = false;
+        }
+
+        return inJail;
+    }
+
+    public String goToJail(){
+        inJail = true;
+        jailCount = 3;
+        //Falta a posicao da prisao
+        return name + " has gone to jail!";
+    }
+    public boolean getOutOfJail(){
+        if (money < jail_price)
+            return false;
+        money -= 100;
+        this.inJail = false;
+        return true;
     }
 }
