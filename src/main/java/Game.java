@@ -1,3 +1,3 @@
 public class Game {
-    Dice dice = new Dice(2);
+    Dice dice = new Dice();
 }
