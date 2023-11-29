@@ -1,10 +1,18 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public class Player{
+    static int jail_price = 100;
     private String name;
     private int money;
+    private List<IndividualProperty> ownedProperties;
+    private boolean inJail = false;
+    private int jailCount = 0;
 
     public Player(String name) {
         this.name = name;
-        this.money = 1000; // Initial balance for each player
+        this.money = 999999999; // Initial balance for each player
+        this.ownedProperties = new ArrayList<>();
     }
 
     public String getName() {
@@ -23,4 +31,32 @@ public class Player{
         money += value;
     }
 
+    public List<IndividualProperty> getOwnedProperties() {
+        return ownedProperties;
+    }
+    public void addPlayerProperty(IndividualProperty property){
+        ownedProperties.add(property);
+    }
+    public boolean InJail(){
+        jailCount--;
+        if (jailCount < 0){
+            inJail = false;
+        }
+
+        return inJail;
+    }
+
+    public String goToJail(){
+        inJail = true;
+        jailCount = 3;
+        //Falta a posicao da prisao
+        return name + " has gone to jail!";
+    }
+    public boolean getOutOfJail(){
+        if (money < jail_price)
+            return false;
+        money -= 100;
+        this.inJail = false;
+        return true;
+    }
 }

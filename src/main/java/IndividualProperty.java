@@ -3,6 +3,7 @@ public class IndividualProperty implements MonopolyProperty{
     private int price;
     private int rent;
 
+
     public IndividualProperty(String name, int price, int rent) {
         this.name = name;
         this.price = price;
