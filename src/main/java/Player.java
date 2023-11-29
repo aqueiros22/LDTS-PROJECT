@@ -37,6 +37,7 @@ public class Player{
     public void addPlayerProperty(IndividualProperty property){
         ownedProperties.add(property);
     }
+
     public boolean InJail(){
         jailCount--;
         if (jailCount < 0){
@@ -58,5 +59,8 @@ public class Player{
         money -= 100;
         this.inJail = false;
         return true;
+    }
+    public boolean isInJail(){
+        return inJail;
     }
 }

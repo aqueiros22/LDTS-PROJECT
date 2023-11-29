@@ -1,7 +1,7 @@
 public class GetOutOfTheJailOption extends GameOption {
     private Player player;
 
-    public void GetOutOfJailOption(Player player) {
+    public GetOutOfTheJailOption(Player player) {
         this.player = player;
     }
 
