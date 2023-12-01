@@ -1,7 +1,7 @@
 public class GoToJail extends Special{
 
-    public GoToJail(String name) {
-        super(name);
+    public GoToJail(String name, int index, Position position) {
+        super(name, index, position);
     }
 
     public void activate(Player player){

@@ -1,8 +1,8 @@
 public class Parking extends Special{
     private int parkingMoney = 0;
 
-    public Parking(String name) {
-        super(name);
+    public Parking(String name, int index, Position position) {
+        super(name, index, position);
     }
 
     public void activate(Player player){

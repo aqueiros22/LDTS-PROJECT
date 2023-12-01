@@ -1,7 +1,7 @@
 public class Jail extends Special{
 
-    public Jail(String name) {
-        super(name);
+    public Jail(String name, int index, Position position) {
+        super(name, index, position);
     }
 
     public GameOption activate(Player player){
