@@ -1,11 +1,12 @@
-public class IndividualProperty implements MonopolyProperty{
+public class IndividualProperty extends Position implements MonopolyProperty{
     private String name;
-    private int price;
+    private int index;
+    private final int price;
     private int rent;
+    private Player owner;
 
-
-    public IndividualProperty(String name, int price, int rent) {
-        this.name = name;
+    public IndividualProperty(int index, String name, int price, int rent) {
+        super(index,name);
         this.price = price;
         this.rent = rent;
     }
@@ -24,5 +25,13 @@ public class IndividualProperty implements MonopolyProperty{
     @Override
     public int calculatePrice(){
         return price;
+    }
+
+    public Player getOwner() {
+        return owner;
+    }
+
+    public void setOwner(Player owner) {
+        this.owner = owner;
     }
 }
