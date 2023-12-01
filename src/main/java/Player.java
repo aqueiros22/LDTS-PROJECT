@@ -11,7 +11,7 @@ public class Player{
 
     public Player(String name) {
         this.name = name;
-        this.money = 999999999; // Initial balance for each player
+        this.money = 2000; // Initial balance for each player
         this.ownedProperties = new ArrayList<>();
     }
 
@@ -40,7 +40,7 @@ public class Player{
 
     public boolean InJail(){
         jailCount--;
-        if (jailCount < 0){
+        if (jailCount <= 0){
             inJail = false;
         }
 
