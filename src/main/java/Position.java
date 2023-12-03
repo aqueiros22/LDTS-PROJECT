@@ -1,16 +1,16 @@
 public class Position {
-    private int index;
-    private String name;
+    private int x;
+    private int y;
 
-    public Position(int index, String name){
-        this.index=index;
-        this.name= name;
+    public Position(int x, int y){
+        this.x = x;
+        this.y = y;
     }
-    public int getIndex() {
-        return index;
+    public int getX() {
+        return x;
     }
-    public String getName() {
-        return name;
+    public int getY() {
+        return y;
     }
 
 }
