@@ -1,4 +1,7 @@
-public class Tax extends Special{
+import Positions.Position;
+import Positions.Special;
+
+public class Tax extends Special {
 
     private int price;
 

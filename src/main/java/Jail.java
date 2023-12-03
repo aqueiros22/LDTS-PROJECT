@@ -1,4 +1,7 @@
-public class Jail extends Special{
+import Positions.Position;
+import Positions.Special;
+
+public class Jail extends Special {
 
     public Jail(String name, int index, Position position) {
         super(name, index, position);

@@ -1,4 +1,7 @@
-public class Parking extends Special{
+import Positions.Position;
+import Positions.Special;
+
+public class Parking extends Special {
     private int parkingMoney = 0;
 
     public Parking(String name, int index, Position position) {

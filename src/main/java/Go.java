@@ -1,4 +1,7 @@
-public class Go extends Special{
+import Positions.Position;
+import Positions.Special;
+
+public class Go extends Special {
     final static int goPass = 200;
 
     public Go(String name, int index, Position position) {

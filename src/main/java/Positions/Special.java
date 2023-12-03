@@ -1,3 +1,5 @@
+package Positions;
+
 public abstract class Special {
 
     private String name;
