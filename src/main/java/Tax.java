@@ -1,9 +1,12 @@
-public class Tax extends Special{
+import Positions.Position;
+import Positions.Special;
+
+public class Tax extends Special {
 
     private int price;
 
-    public Tax(String name) {
-        super(name);
+    public Tax(String name, int index, Position position, int price) {
+        super(name, index, position);
         this.price = 100;
     }
 
