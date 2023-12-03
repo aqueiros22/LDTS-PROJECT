@@ -54,6 +54,7 @@ public class Game {
             //if(this.state is instanceof FinalScoreState (if implemented)) ...
         }
         gui.close();
+        System.exit(0);
     }
 
     Dice dice = new Dice();
