@@ -68,7 +68,7 @@ public class Board {
         GroupProperty Grey = new GroupProperty("Grey");
         Grey.addProperty(houses.get(19));
         Grey.addProperty(houses.get(20));
-        groups.add(Blue);
+        groups.add(Grey);
         GroupProperty Orange = new GroupProperty("Orange");
         Orange.addProperty(houses.get(22));
         Orange.addProperty(houses.get(23));
