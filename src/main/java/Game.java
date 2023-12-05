@@ -3,6 +3,7 @@ import GUI.LanternaGUI;
 import Menu.MainMenu;
 import Positions.Position;
 import State.MainMenuState;
+import State.GameState;
 import State.State;
 
 import java.awt.*;
@@ -11,8 +12,6 @@ import java.net.URISyntaxException;
 
 public class Game {
     private final LanternaGUI gui;
-
-
 
     private State<?> state;
 
@@ -50,7 +49,9 @@ public class Game {
                 } catch (InterruptedException e){}
 
             }
-            //if(this.state is instanceof GameState)
+            if(this.state instanceof GameState){
+
+            }
             //if(this.state is instanceof FinalScoreState (if implemented)) ...
         }
         gui.close();

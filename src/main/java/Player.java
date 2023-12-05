@@ -8,6 +8,7 @@ public class Player{
     private List<IndividualProperty> ownedProperties;
     private boolean inJail = false;
     private int jailCount = 0;
+    private int index = 0;
 
     public Player(String name) {
         this.name = name;
@@ -50,7 +51,7 @@ public class Player{
     public String goToJail(){
         inJail = true;
         jailCount = 3;
-        //Falta a posicao da prisao
+        index = 7;
         return name + " has gone to jail!";
     }
     public boolean getOutOfJail(){
@@ -63,4 +64,10 @@ public class Player{
     public boolean isInJail(){
         return inJail;
     }
+
+    public void setIndex(int index){
+        if(index > 27 || index < 0) return;
+        this.index = index;
+    }
 }
+
