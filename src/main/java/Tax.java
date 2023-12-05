@@ -3,11 +3,10 @@ import Positions.Special;
 
 public class Tax extends Special {
 
-    private int price;
+    private int price = 100;
 
-    public Tax(String name, int index, Position position, int price) {
+    public Tax(String name, int index, Position position) {
         super(name, index, position);
-        this.price = 100;
     }
 
     public GameOption activate(Player player, Parking parking) {
