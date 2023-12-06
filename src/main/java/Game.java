@@ -22,6 +22,7 @@ public class Game {
     }
     public void run() throws IOException{
         while (this.state!=null){
+
             if(this.state instanceof MainMenuState){
                 GUI.ACTION act = gui.getNextAction();
                 MainMenuState mms = (MainMenuState) state;
@@ -50,6 +51,7 @@ public class Game {
                 } catch (InterruptedException e){}
 
             }
+
             //if(this.state is instanceof GameState)
             //if(this.state is instanceof FinalScoreState (if implemented)) ...
         }

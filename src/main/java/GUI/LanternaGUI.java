@@ -10,12 +10,15 @@ import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
 import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
 
-import javax.swing.text.Position;
 import java.awt.*;
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileReader;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 
 public class LanternaGUI implements GUI{
     private final Screen screen;
@@ -75,10 +78,11 @@ public class LanternaGUI implements GUI{
         return ACTION.NONE;
     }
 
-
     @Override
-    public void drawColor(Position pos) {
-
+    public void drawChar(Positions.Position pos, char c, String col) {
+        TextGraphics tg = screen.newTextGraphics();
+        tg.setForegroundColor(TextColor.Factory.fromString(col));
+        tg.putString(pos.getX(), pos.getY(), ""+c);
     }
 
     @Override
@@ -101,5 +105,57 @@ public class LanternaGUI implements GUI{
     @Override
     public void close() throws IOException {
         screen.close();
+    }
+
+    @Override
+    public void drawBoard() throws IOException {
+        this.clear();
+        URL resource = LanternaGUI.class.getResource("/board/monopolyBoard.txt");
+        BufferedReader br = new BufferedReader(new FileReader(resource.getFile()));
+        List<String> lines = new ArrayList<>();
+        for(String line; (line = br.readLine())!=null;) lines.add(line);
+        for(int y = 0; y < lines.size(); y++){
+            String l = lines.get(y);
+            for(int x = 0; x < l.length(); x++){
+                char c = l.charAt(x);
+                switch(c){
+                    case '@':
+                        drawChar(new Positions.Position(x,y),'█', "#8C573C");
+                        break;
+                    case '!':
+                        drawChar(new Positions.Position(x,y),'█', "#B5DFF9");
+                        break;
+                    case '.':
+                        drawChar(new Positions.Position(x,y),'█', "#C94893");
+                        break;
+                    case ',':
+                        drawChar(new Positions.Position(x,y),'█', "#DF993E");
+                        break;
+                    case '-':
+                        drawChar(new Positions.Position(x,y),'█', "#D93831");
+                        break;
+                    case ';':
+                        drawChar(new Positions.Position(x,y),'█', "#FCF150");
+                        break;
+                    case '/':
+                        drawChar(new Positions.Position(x,y),'█', "#55AE63");
+                        break;
+                    case '+':
+                        drawChar(new Positions.Position(x,y),'█', "#300BB5");
+                        break;
+                    case ':':
+                        drawChar(new Positions.Position(x,y),'█', "#BEAAAA");
+                        break;
+                    case '<':
+                        drawChar(new Positions.Position(x,y),'^', "#FFFF00");
+                        break;
+                    default:
+                        drawChar(new Positions.Position(x,y),c, "#FFFFFF");
+                        break;
+                }
+            }
+        }
+
+        this.refresh();
     }
 }
