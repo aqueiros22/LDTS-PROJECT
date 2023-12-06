@@ -70,6 +70,22 @@ public class Player{
         if(index > 27 || index < 0) return;
         this.index = index;
     }
+    public boolean isBankrupt() {
+        if (money <= 0) {
+            sellProperties();
+        }
+        return money <= 0;
+    }
+
+    private void sellProperties() {
+
+        while (money <= 0 && !ownedProperties.isEmpty()) {
+            IndividualProperty propertyToSell = ownedProperties.remove(0);
+            int salePrice = propertyToSell.calculatePrice();
+            money += salePrice;
+            System.out.println(name + " sold " + propertyToSell.getName() + " for " + salePrice + " money.");
+        }
+    }
 
 }
 
