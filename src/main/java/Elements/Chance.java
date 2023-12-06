@@ -1,10 +1,12 @@
+package Elements;
+
 import Positions.Position;
-import Positions.Special;
+import Positions.Cell;
 import java.util.Random;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Chance extends Special {
+public class Chance extends Cell {
     private List<Card> cards = createCards();
     public Chance(String name, int index, Position position) {
         super(name, index, position);
@@ -19,7 +21,7 @@ public class Chance extends Special {
         cards.add(new Card("Money", -25));
         cards.add(new Card("Money", -50));
         cards.add(new Card("Free", 0)); //Out of jail card;
-        cards.add(new Card("Jail", 50));  //Go to jail card;
+        cards.add(new Card("Elements.Jail", 50));  //Elements.Go to jail card;
 
         return cards;
     }

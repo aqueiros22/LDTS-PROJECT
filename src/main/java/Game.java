@@ -1,3 +1,7 @@
+import BoardGame.BoardGame;
+import Elements.Board;
+import Elements.Dice;
+import Elements.Player;
 import GUI.GUI;
 import GUI.LanternaGUI;
 import Menu.MainMenu;
@@ -9,6 +13,8 @@ import State.State;
 import java.awt.*;
 import java.io.IOException;
 import java.net.URISyntaxException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Game {
     private final LanternaGUI gui;
@@ -34,7 +40,7 @@ public class Game {
                         break;
                     case CHOOSE:
                     if(menu.isSelected(1)) this.state=null;
-                    if(menu.isSelected(0)) this.state=state;//GameState logic here
+                    if(menu.isSelected(0)) this.state= new GameState(new BoardGame());
                 }
                 gui.clear();
                 gui.drawText(new Position(8,10), "MONOPOLY", "#FF0000");
@@ -50,6 +56,14 @@ public class Game {
 
             }
             if(this.state instanceof GameState){
+                Board board = new Board();
+                Dice dice = new Dice();
+                List<Player> players = new ArrayList<Player>();
+                int turn = 0;
+                players.add(new Player("Elements.Player 1"));
+                players.add(new Player("Elements.Player 2"));
+
+
 
             }
             //if(this.state is instanceof FinalScoreState (if implemented)) ...
@@ -58,5 +72,4 @@ public class Game {
         System.exit(0);
     }
 
-    Dice dice = new Dice();
 }

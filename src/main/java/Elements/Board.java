@@ -1,19 +1,22 @@
+package Elements;
+
+import Positions.Cell;
 import Positions.Position;
-import Positions.Special;
+import Property.*;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 public class Board {
-    private List<Special> spaces = new ArrayList<Special>();
+    private List<Cell> spaces = new ArrayList<Cell>();
 
     public Board() {
         this.spaces = createSpaces();
     }
 
-    public List<Special> createSpaces() {
-        List<Special> houses = new ArrayList<Special>();
+    public List<Cell> createSpaces() {
+        List<Cell> houses = new ArrayList<Cell>();
         houses.add(new Go("GO", 0, new Position(62, 99)));
         houses.add(new IndividualProperty("CANTINA", 1, new Position(62, 86), 25, 5));
         houses.add(new IndividualProperty("BIBLIOTECA", 2, new Position(62, 73), 25, 5));

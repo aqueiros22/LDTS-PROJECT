@@ -1,3 +1,6 @@
+import Elements.Parking;
+import Elements.Player;
+
 public class PayTaxOption extends GameOption {
 
     private int tax;

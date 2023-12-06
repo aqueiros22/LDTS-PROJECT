@@ -1,3 +1,6 @@
+package Elements;
+
+import Property.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -68,6 +71,10 @@ public class Player{
     public void setIndex(int index){
         if(index > 27 || index < 0) return;
         this.index = index;
+    }
+
+    public int getIndex() {
+        return index;
     }
 }
 

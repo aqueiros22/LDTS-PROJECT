@@ -1,3 +1,5 @@
+import Elements.Player;
+
 public class Bank {
     private int totalMoney;
 
