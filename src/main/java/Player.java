@@ -14,6 +14,7 @@ public class Player{
         this.name = name;
         this.money = 999999999; // Initial balance for each player
         this.ownedProperties = new ArrayList<>();
+        this.index = index;
     }
 
     public String getName() {
@@ -69,5 +70,6 @@ public class Player{
         if(index > 27 || index < 0) return;
         this.index = index;
     }
+
 }
 
