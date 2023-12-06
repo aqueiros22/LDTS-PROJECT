@@ -10,6 +10,7 @@ public class Player{
     private int money;
     private List<IndividualProperty> ownedProperties;
     private boolean inJail = false;
+    private int outOfJailCards = 0;
     private int jailCount = 0;
     private int index = 0;
 
@@ -75,6 +76,41 @@ public class Player{
 
     public int getIndex() {
         return index;
+    }
+
+    public boolean isBankrupt() {
+        if (money <= 0) {
+            sellProperties();
+        }
+        return money <= 0;
+    }
+
+    private void sellProperties() {
+        while (money <= 0 && !ownedProperties.isEmpty()) {
+            IndividualProperty propertyToSell = ownedProperties.remove(0);
+            int salePrice = propertyToSell.calculatePrice();
+            money += salePrice;
+            System.out.println(name + " sold " + propertyToSell.getName() + " for " + salePrice + " money.");
+            propertyToSell.setOwner(null);
+        }
+    }
+    public boolean buyProperty(IndividualProperty property) {
+        if (property == null || property.getOwner() != null) {
+            return false;
+        }
+
+        int propertyPrice = property.calculatePrice();
+
+        if (money >= propertyPrice) {
+            pay(propertyPrice);
+            property.setOwner(this);
+            addPlayerProperty(property);
+            System.out.println(name + " bought " + property.getName() + " for $" + propertyPrice);
+            return true;
+        } else {
+            System.out.println(name + " doesn't have enough money to buy " + property.getName());
+            return false;
+        }
     }
 }
 

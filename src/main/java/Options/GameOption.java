@@ -1,3 +1,5 @@
+package Options;
+
 public abstract class GameOption {
 
     protected boolean isAutoActivated = false;

@@ -57,15 +57,7 @@ public class Game {
 
             }
             if(this.state instanceof GameState){
-                Board board = new Board();
-                Dice dice = new Dice();
-                List<Player> players = new ArrayList<Player>();
-                int turn = 0;
-                players.add(new Player("Elements.Player 1"));
-                players.add(new Player("Elements.Player 2"));
-
-
-
+                gui.drawBoard();
             }
             //if(this.state is instanceof FinalScoreState (if implemented)) ...
         }

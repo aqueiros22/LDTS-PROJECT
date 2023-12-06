@@ -1,6 +1,7 @@
 package Elements;
 
 import Elements.Player;
+import Options.*;
 import Positions.Position;
 import Positions.Cell;
 

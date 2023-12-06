@@ -1,3 +1,5 @@
+package Options;
+
 import Elements.Player;
 
 public class GetOutOfTheJailOption extends GameOption {

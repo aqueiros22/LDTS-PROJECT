@@ -1,5 +1,6 @@
 package Elements;
 
+import Options.*;
 import Positions.Position;
 import Positions.Cell;
 
