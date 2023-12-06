@@ -1,7 +1,10 @@
-import Positions.Position;
-import Positions.Special;
+package Elements;
 
-public class Parking extends Special {
+import Elements.Player;
+import Positions.Position;
+import Positions.Cell;
+
+public class Parking extends Cell {
     private int parkingMoney = 0;
 
     public Parking(String name, int index, Position position) {

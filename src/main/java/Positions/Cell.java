@@ -1,10 +1,10 @@
 package Positions;
 
-public abstract class Special {
+public abstract class Cell {
     private String name;
     private int index;
     private Position position;
-    public Special(String name, int index, Position position) {
+    public Cell(String name, int index, Position position) {
         this.name = name;
         this.index = index;
         this.position = position;

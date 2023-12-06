@@ -1,3 +1,5 @@
+import Elements.Player;
+
 public class GetOutOfTheJailOption extends GameOption {
     private Player player;
 

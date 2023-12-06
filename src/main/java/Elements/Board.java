@@ -1,14 +1,19 @@
+package Elements;
+
+import Positions.Cell;
 import Positions.Position;
-import Positions.Special;
+import Property.*;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 public class Board {
-    private List<Special> specials = new ArrayList<Special>();
+    private List<Cell> specials = new ArrayList<Cell>();
     private List<IndividualProperty> properties = new ArrayList<IndividualProperty>();
     private List<GroupProperty> groupporperties = new ArrayList<GroupProperty>();
+
+
     public Board() {
         this.specials = createSpecial();
         this.properties = createHouses();
@@ -17,38 +22,38 @@ public class Board {
     }
     public List<GroupProperty> createGroups(){
         List<GroupProperty> groups = new ArrayList<GroupProperty>();
-        GroupProperty Blue = new GroupProperty("Blue");
-        Blue.addProperty(createHouses().get(1));
-        Blue.addProperty(createHouses().get(2));
-        groups.add(Blue);
-        GroupProperty Red = new GroupProperty("Red");
-        Red.addProperty(createHouses().get(5));
-        Red.addProperty(createHouses().get(6));
-        groups.add(Red);
-        GroupProperty Green = new GroupProperty("Green");
-        Green.addProperty(createHouses().get(8));
-        Green.addProperty(createHouses().get(9));
-        groups.add(Green);
-        GroupProperty Yellow = new GroupProperty("Yellow");
-        Yellow.addProperty(createHouses().get(12));
-        Yellow.addProperty(createHouses().get(13));
-        groups.add(Yellow);
         GroupProperty Brown = new GroupProperty("Brown");
-        Brown.addProperty(createHouses().get(15));
-        Brown.addProperty(createHouses().get(16));
+        Brown.addProperty(createHouses().get(1));
+        Brown.addProperty(createHouses().get(2));
         groups.add(Brown);
-        GroupProperty Grey = new GroupProperty("Grey");
-        Grey.addProperty(createHouses().get(19));
-        Grey.addProperty(createHouses().get(20));
-        groups.add(Grey);
-        GroupProperty Orange = new GroupProperty("Orange");
-        Orange.addProperty(createHouses().get(22));
-        Orange.addProperty(createHouses().get(23));
-        groups.add(Orange);
+        GroupProperty Sky = new GroupProperty("Sky");
+        Sky.addProperty(createHouses().get(5));
+        Sky.addProperty(createHouses().get(6));
+        groups.add(Sky);
         GroupProperty Pink = new GroupProperty("Pink");
-        Pink.addProperty(createHouses().get(26));
-        Pink.addProperty(createHouses().get(27));
+        Pink.addProperty(createHouses().get(8));
+        Pink.addProperty(createHouses().get(9));
         groups.add(Pink);
+        GroupProperty Orange = new GroupProperty("Orange");
+        Orange.addProperty(createHouses().get(12));
+        Orange.addProperty(createHouses().get(13));
+        groups.add(Orange);
+        GroupProperty Red = new GroupProperty("Red");
+        Red.addProperty(createHouses().get(15));
+        Red.addProperty(createHouses().get(16));
+        groups.add(Red);
+        GroupProperty Yellow = new GroupProperty("Yellow");
+        Yellow.addProperty(createHouses().get(19));
+        Yellow.addProperty(createHouses().get(20));
+        groups.add(Yellow);
+        GroupProperty Green = new GroupProperty("Green");
+        Green.addProperty(createHouses().get(22));
+        Green.addProperty(createHouses().get(23));
+        groups.add(Green);
+        GroupProperty Blue = new GroupProperty("Blue");
+        Blue.addProperty(createHouses().get(26));
+        Blue.addProperty(createHouses().get(27));
+        groups.add(Blue);
         GroupProperty Train = new GroupProperty("Train Stations");
         Train.addProperty(createHouses().get(3));
         Train.addProperty(createHouses().get(10));
@@ -57,8 +62,8 @@ public class Board {
         groups.add(Train);
         return groups;
     }
-    public List<Special> createSpecial(){
-        List<Special> specialhouses = new ArrayList<Special>();
+    public List<Cell> createSpecial(){
+        List<Cell> specialhouses = new ArrayList<Cell>();
         specialhouses.add(new Go("GO", 0, new Position(62, 99)));
         specialhouses.add(new Chance("CHANCE", 4, new Position(62, 47)));
         specialhouses.add(new Jail("JAIL", 7,new Position(59,8)));

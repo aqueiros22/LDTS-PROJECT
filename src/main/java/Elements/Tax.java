@@ -1,7 +1,9 @@
-import Positions.Position;
-import Positions.Special;
+package Elements;
 
-public class Tax extends Special {
+import Positions.Position;
+import Positions.Cell;
+
+public class Tax extends Cell {
 
     private int price = 100;
 

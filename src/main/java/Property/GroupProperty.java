@@ -1,4 +1,4 @@
-import Positions.Special;
+package Property;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,7 +26,7 @@ public class GroupProperty implements MonopolyProperty {
     @Override
     public int calculateRent() {
         int totalRent = 0;
-        for (Special property : properties) {
+        for (MonopolyProperty property : properties) {
             if (property instanceof MonopolyProperty) {
                 totalRent += ((MonopolyProperty) property).calculateRent();
             }
@@ -37,7 +37,7 @@ public class GroupProperty implements MonopolyProperty {
     @Override
     public int calculatePrice() {
         int totalPrice = 0;
-        for (Special property : properties) {
+        for (MonopolyProperty property : properties) {
             if (property instanceof MonopolyProperty) {
                 totalPrice += ((MonopolyProperty) property).calculatePrice();
             }

@@ -1,7 +1,10 @@
-import Positions.Position;
-import Positions.Special;
+package Elements;
 
-public class GoToJail extends Special {
+import Elements.Player;
+import Positions.Position;
+import Positions.Cell;
+
+public class GoToJail extends Cell {
 
     public GoToJail(String name, int index, Position position) {
         super(name, index, position);

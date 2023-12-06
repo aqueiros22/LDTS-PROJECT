@@ -1,7 +1,10 @@
-import Positions.Position;
-import Positions.Special;
+package Elements;
 
-public class Go extends Special {
+import Elements.Player;
+import Positions.Position;
+import Positions.Cell;
+
+public class Go extends Cell {
     final static int goPass = 200;
 
     public Go(String name, int index, Position position) {
