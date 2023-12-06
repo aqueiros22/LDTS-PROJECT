@@ -5,13 +5,14 @@ public class IndividualProperty extends Special implements MonopolyProperty{
     private int price;
     private int rent;
 
-    private Player owner = null;
+    private Player owner;
 
 
     public IndividualProperty(String name, int index, Position position, int price, int rent) {
         super(name, index, position);
         this.price = price;
         this.rent = rent;
+        this.owner = null;
     }
 
     @Override
