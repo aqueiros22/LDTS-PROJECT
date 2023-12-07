@@ -27,7 +27,6 @@ public class Game {
     }
     public void run() throws IOException{
         while (this.state!=null){
-
             if(this.state instanceof MainMenuState){
                 GUI.ACTION act = gui.getNextAction();
                 MainMenuState mms = (MainMenuState) state;
@@ -41,7 +40,7 @@ public class Game {
                         break;
                     case CHOOSE:
                     if(menu.isSelected(1)) this.state=null;
-                    if(menu.isSelected(0)) this.state= new GameState(new BoardGame());
+                    if(menu.isSelected(0)) this.state= new GameState(new BoardGame(gui));
                 }
                 gui.clear();
                 gui.drawText(new Position(8,10), "MONOPOLY", "#FF0000");
@@ -54,10 +53,15 @@ public class Game {
                 try{
                     Thread.sleep(100);
                 } catch (InterruptedException e){}
-
             }
+
             if(this.state instanceof GameState){
-                gui.drawBoard();
+                GameState gs = (GameState) state;
+                BoardGame game = gs.getMod();
+                game.drawBoard();
+                try{
+                    Thread.sleep(2000);
+                } catch(InterruptedException e){}
             }
             //if(this.state is instanceof FinalScoreState (if implemented)) ...
         }

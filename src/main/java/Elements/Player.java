@@ -1,6 +1,7 @@
 package Elements;
 
 import Property.*;
+import Positions.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,11 +14,13 @@ public class Player{
     private int outOfJailCards = 0;
     private int jailCount = 0;
     private int index = 0;
+    private Position position;
 
-    public Player(String name) {
+    public Player(String name, Position pos) {
         this.name = name;
         this.money = 999999999; // Initial balance for each player
         this.ownedProperties = new ArrayList<>();
+        this.position=pos;
     }
 
     public String getName() {
@@ -26,6 +29,14 @@ public class Player{
 
     public int getMoney() {
         return money;
+    }
+
+    public Position getPosition() {
+        return position;
+    }
+
+    public void setPosition(Position position) {
+        this.position = position;
     }
 
     public void pay(int value) {

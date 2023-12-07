@@ -1,4 +1,6 @@
 package GUI;
+import Elements.Player;
+import Positions.Position;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -22,9 +24,11 @@ import java.util.List;
 
 public class LanternaGUI implements GUI{
     private final Screen screen;
+    private TextGraphics tg;
 
     public LanternaGUI(Screen screen) {
         this.screen = screen;
+        this.tg=screen.newTextGraphics();
     }
 
     public LanternaGUI(int w, int h) throws IOException, FontFormatException, URISyntaxException {
@@ -39,6 +43,7 @@ public class LanternaGUI implements GUI{
         AWTTerminalFontConfiguration fontConfig = AWTTerminalFontConfiguration.newInstance(loadedFont);
         Terminal terminal = createTerminal(w, h, fontConfig);
         this.screen = createScreen(terminal);
+        this.tg= screen.newTextGraphics();
     }
 
     private Screen createScreen(Terminal terminal) throws IOException {
@@ -79,17 +84,15 @@ public class LanternaGUI implements GUI{
     }
 
     @Override
-    public void drawChar(Positions.Position pos, char c, String col) {
-        TextGraphics tg = screen.newTextGraphics();
-        tg.setForegroundColor(TextColor.Factory.fromString(col));
-        tg.putString(pos.getX(), pos.getY(), ""+c);
+    public void drawChar(Position pos, char c, String col) {
+        this.tg.setForegroundColor(TextColor.Factory.fromString(col));
+        this.tg.putString(pos.getX(), pos.getY(), ""+c);
     }
 
     @Override
-    public void drawText(Positions.Position pos, String txt, String col) {
-        TextGraphics tg = screen.newTextGraphics();
-        tg.setForegroundColor(TextColor.Factory.fromString(col));
-        tg.putString(pos.getX(), pos.getY(), txt);
+    public void drawText(Position pos, String txt, String col) {
+        this.tg.setForegroundColor(TextColor.Factory.fromString(col));
+        this.tg.putString(pos.getX(), pos.getY(), txt);
     }
 
     @Override
@@ -107,55 +110,4 @@ public class LanternaGUI implements GUI{
         screen.close();
     }
 
-    @Override
-    public void drawBoard() throws IOException {
-        this.clear();
-        URL resource = LanternaGUI.class.getResource("/board/monopolyBoard.txt");
-        BufferedReader br = new BufferedReader(new FileReader(resource.getFile()));
-        List<String> lines = new ArrayList<>();
-        for(String line; (line = br.readLine())!=null;) lines.add(line);
-        for(int y = 0; y < lines.size(); y++){
-            String l = lines.get(y);
-            for(int x = 0; x < l.length(); x++){
-                char c = l.charAt(x);
-                switch(c){
-                    case '@':
-                        drawChar(new Positions.Position(x,y),'█', "#8C573C");
-                        break;
-                    case '!':
-                        drawChar(new Positions.Position(x,y),'█', "#B5DFF9");
-                        break;
-                    case '.':
-                        drawChar(new Positions.Position(x,y),'█', "#C94893");
-                        break;
-                    case ',':
-                        drawChar(new Positions.Position(x,y),'█', "#DF993E");
-                        break;
-                    case '-':
-                        drawChar(new Positions.Position(x,y),'█', "#D93831");
-                        break;
-                    case ';':
-                        drawChar(new Positions.Position(x,y),'█', "#FCF150");
-                        break;
-                    case '/':
-                        drawChar(new Positions.Position(x,y),'█', "#55AE63");
-                        break;
-                    case '+':
-                        drawChar(new Positions.Position(x,y),'█', "#300BB5");
-                        break;
-                    case ':':
-                        drawChar(new Positions.Position(x,y),'█', "#BEAAAA");
-                        break;
-                    case '<':
-                        drawChar(new Positions.Position(x,y),'^', "#FFFF00");
-                        break;
-                    default:
-                        drawChar(new Positions.Position(x,y),c, "#FFFFFF");
-                        break;
-                }
-            }
-        }
-
-        this.refresh();
-    }
 }
