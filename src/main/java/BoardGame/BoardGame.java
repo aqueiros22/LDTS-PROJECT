@@ -1,10 +1,13 @@
 package BoardGame;
 
+import Elements.*;
 import Elements.Board;
+import Elements.Chance;
 import Elements.Dice;
 import Elements.Player;
 import GUI.LanternaGUI;
 import Positions.Position;
+import Property.IndividualProperty;
 import com.googlecode.lanterna.input.KeyStroke;
 
 import javax.swing.*;
@@ -63,6 +66,7 @@ public class BoardGame {
             this.movePlayer(currentPlayer, firstRoll+secondRoll);
             graphics.redrawPlayer(oldPlayerPosition, currentPlayer);
             graphics.refresh();
+            this.handleBoardPosition(currentPlayer);
             try{
                 Thread.sleep(2000);
             } catch (InterruptedException e) {}
@@ -88,6 +92,52 @@ public class BoardGame {
         }
     }
     public void handleBoardPosition(Player player) {
+        int index = player.getIndex();
+        switch (index){
+            case 0:
+            case 7:
+                break;
+            case 4:
+            case 11:
+            case 18:
+                Chance chance = (Chance) this.board.getSpecials().get(1);
+                Card drawn = chance.drawCard();
+                if(drawn.getType().equals("Money")) player.receivePayment(drawn.getValue());
+                else if(drawn.getType().equals("Free")) player.incrementOutOfJailCards(1);
+                else{
+                    Jail jail = (Jail) this.board.getSpecials().get(2);
+                    player.setInJail(true);
+                    player.setIndex(jail.getIndex());
+                    player.setPosition(jail.getPosition());
+                }
+                break;
+            case 14:
+                Parking parking = (Parking) this.board.getSpecials().get(4);
+                parking.activate(player);
+                break;
+            case 21:
+                Jail jail = (Jail) this.board.getSpecials().get(2);
+                player.setInJail(true);
+                player.setIndex(jail.getIndex());
+                player.setPosition(jail.getPosition());
+                break;
+            case 25:
+                Tax tax = (Tax) this.board.getSpecials().get(7);
+                Parking park = (Parking) this.board.getSpecials().get(4);
+                player.pay(tax.getPrice());
+                park.addMoney(tax.getPrice());
+                break;
+            default:
+                List<Integer> houseIndexes = new ArrayList<>(Arrays.asList(1,2,3,5,6,8,9,10,12,13,15,16,17,19,20,22,23,24,26,27));
+                IndividualProperty house = this.board.getProperties().get(houseIndexes.indexOf(index));
+                if(house.getOwner()==null){
+
+                }
+                if(house.getOwner()!=player){
+
+                }
+
+        }
 
     }
 
