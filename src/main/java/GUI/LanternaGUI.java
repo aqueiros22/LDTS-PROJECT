@@ -23,6 +23,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LanternaGUI implements GUI{
+    public Screen getScreen() {
+        return screen;
+    }
+
     private final Screen screen;
     private TextGraphics tg;
 
@@ -94,6 +98,12 @@ public class LanternaGUI implements GUI{
         this.tg.setForegroundColor(TextColor.Factory.fromString(col));
         this.tg.putString(pos.getX(), pos.getY(), txt);
     }
+
+    public void redrawPlayer(Position old, Player player){
+        this.drawChar(old, ' ', "#000000");
+        this.drawChar(player.getPosition(), player.getName().charAt(0), "#FF8FF4");
+    }
+
 
     @Override
     public void clear() {

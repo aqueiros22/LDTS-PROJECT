@@ -39,6 +39,10 @@ public class Player{
         this.position = position;
     }
 
+    public void setInJail(boolean inJail) {
+        this.inJail = inJail;
+    }
+
     public void pay(int value) {
         money -= value;
     }
@@ -46,6 +50,15 @@ public class Player{
     public void receivePayment(int value) {
         money += value;
     }
+
+    public int getOutOfJailCards() {
+        return outOfJailCards;
+    }
+
+    public void incrementOutOfJailCards(int val) {
+        this.outOfJailCards+=val;
+    }
+
 
     public List<IndividualProperty> getOwnedProperties() {
         return ownedProperties;

@@ -11,15 +11,15 @@ import java.util.List;
 public class Board {
     private List<Cell> specials = new ArrayList<Cell>();
     private List<IndividualProperty> properties = new ArrayList<IndividualProperty>();
-    private List<GroupProperty> groupporperties = new ArrayList<GroupProperty>();
-
+    private List<GroupProperty> groupProperties = new ArrayList<GroupProperty>();
 
     public Board() {
         this.specials = createSpecial();
         this.properties = createHouses();
-        this.groupporperties = createGroups();
+        this.groupProperties = createGroups();
 
     }
+
     public List<GroupProperty> createGroups(){
         List<GroupProperty> groups = new ArrayList<GroupProperty>();
         GroupProperty Brown = new GroupProperty("Brown");
@@ -62,6 +62,7 @@ public class Board {
         groups.add(Train);
         return groups;
     }
+
     public List<Cell> createSpecial(){
         List<Cell> specialhouses = new ArrayList<Cell>();
         specialhouses.add(new Go("GO", 0, new Position(99,62)));
@@ -75,6 +76,7 @@ public class Board {
 
         return specialhouses;
     }
+
     public List<IndividualProperty> createHouses() {
         List<IndividualProperty> houses = new ArrayList<IndividualProperty>();
         houses.add(new IndividualProperty("CANTINA", 1, new Position(86,62), 60, 10));
@@ -99,5 +101,17 @@ public class Board {
         houses.add(new IndividualProperty("FEUP", 27, new Position(99,54), 400, 75));
 
         return houses;
+    }
+
+    public List<Cell> getSpecials() {
+        return specials;
+    }
+
+    public List<IndividualProperty> getProperties() {
+        return properties;
+    }
+
+    public List<GroupProperty> getGroupProperties() {
+        return groupProperties;
     }
 }

@@ -5,12 +5,15 @@ import Elements.Dice;
 import Elements.Player;
 import GUI.LanternaGUI;
 import Positions.Position;
+import com.googlecode.lanterna.input.KeyStroke;
 
+import javax.swing.*;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class BoardGame {
@@ -23,7 +26,7 @@ public class BoardGame {
     public BoardGame(LanternaGUI graphics) {
         this.graphics=graphics;
         this.board = new Board();
-        Player p1 = new Player("1", new Position(97,62));
+        Player p1 = new Player("1", new Position(99,62));
         Player p2 = new Player("2", new Position(99,62));
         this.players.add(p1);
         this.players.add(p2);
@@ -39,16 +42,90 @@ public class BoardGame {
 
     public LanternaGUI getGraphics(){ return graphics; }
 
-    public void playTurn() {
-
+    public void playTurn() throws IOException {
         Player currentPlayer = players.get(turn);
+        graphics.drawText(new Position(16,21), "It's Player "+currentPlayer.getName()+"'s turn!", "#FFFFFF");
+        graphics.refresh();
+        try{
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {}
+        dice.roll();
+        int firstRoll = dice.getRoll1();
+        int secondRoll = dice.getRoll2();
+        if(currentPlayer.isInJail()){ handleInJail(currentPlayer, firstRoll, secondRoll); }
+        if(!currentPlayer.isInJail()){
+            graphics.drawText(new Position(16,24), "You rolled a "+(firstRoll+secondRoll)+" ("+firstRoll+"+"+secondRoll+")!", "#FFFFFF");
+            graphics.refresh();
+            try{
+                Thread.sleep(2500);
+            } catch (InterruptedException e) {}
+            Position oldPlayerPosition = currentPlayer.getPosition();
+            this.movePlayer(currentPlayer, firstRoll+secondRoll);
+            graphics.redrawPlayer(oldPlayerPosition, currentPlayer);
+            graphics.refresh();
+            try{
+                Thread.sleep(2000);
+            } catch (InterruptedException e) {}
+        }
 
     }
     public void movePlayer(Player player, int steps) {
-        player.setIndex(player.getIndex() + steps);
+        int index = player.getIndex()+steps;
+        if(index>27){
+            player.receivePayment(200);
+            index=index%28;
+        }
+        player.setIndex(index);
+        List<Integer> specialIndexes = new ArrayList<>(Arrays.asList(0,4,7,11,14,18,21,25));
+        List<Integer> houseIndexes = new ArrayList<>(Arrays.asList(1,2,3,5,6,8,9,10,12,13,15,16,17,19,20,22,23,24,26,27));
+        if(specialIndexes.contains(index)) {
+            player.setIndex(index);
+            player.setPosition(board.getSpecials().get(specialIndexes.indexOf(index)).getPosition());
+        }
+        else {
+            player.setIndex(index);
+            player.setPosition(this.board.getProperties().get(houseIndexes.indexOf(index)).getPosition());
+        }
     }
     public void handleBoardPosition(Player player) {
 
+    }
+
+    public void handleInJail(Player player, int roll1, int roll2) throws IOException {
+        if(roll1==roll2){
+            graphics.drawText(new Position(16,22), "You rolled a double, you are free from jail!", "#FFFFFF");
+            graphics.refresh();
+            player.setInJail(false);
+        }
+        else if (player.getOutOfJailCards()>0) {
+            graphics.drawText(new Position(16,22), "You use a card to leave jail!", "#FFFFFF");
+            graphics.refresh();
+            player.incrementOutOfJailCards(-1);
+            player.setInJail(false);
+        }
+        else if(player.getMoney()>100){
+            graphics.drawText(new Position(16,22), "Pay 100€ to leave jail? (Y/N)", "#FFFFFF");
+            graphics.refresh();
+            KeyStroke key;
+            char choice;
+            do{
+                key=graphics.getScreen().pollInput();
+                choice = (key!=null) ? Character.toLowerCase(key.getCharacter()): ' ';
+            }while(choice != 'y' && choice !='n');
+            switch (choice){
+                case 'y':
+                    graphics.drawText(new Position(16,23), "You paid 100€ to leave jail!", "#FFFFFF");
+                    graphics.refresh();
+                    player.pay(100);
+                    player.setInJail(false);
+                    break;
+                case 'n':
+                    graphics.drawText(new Position(16,23), "You stay in jail.", "#FFFFFF");
+                    graphics.drawText(new Position(16,30), "Turn ended.", "#FFFFFF");
+                    graphics.refresh();
+                    break;
+            }
+        }
     }
 
     public boolean isGameOver(){

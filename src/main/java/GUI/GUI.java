@@ -11,5 +11,6 @@ public interface GUI {
     void clear();
     void refresh() throws IOException;
     void close() throws IOException;
+    void redrawPlayer(Position old, Player player);
     enum ACTION {UP, DOWN, LEFT, RIGHT, NONE, QUIT, CHOOSE}
 }

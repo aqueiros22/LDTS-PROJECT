@@ -59,6 +59,7 @@ public class Game {
                 GameState gs = (GameState) state;
                 BoardGame game = gs.getMod();
                 game.drawBoard();
+                game.playTurn();
                 try{
                     Thread.sleep(2000);
                 } catch(InterruptedException e){}
