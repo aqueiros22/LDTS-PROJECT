@@ -20,4 +20,7 @@ public class Parking extends Cell {
         parkingMoney += amount;
     }
 
+    public int getParkingMoney() {
+        return parkingMoney;
+    }
 }

@@ -101,7 +101,9 @@ public class LanternaGUI implements GUI{
 
     public void redrawPlayer(Position old, Player player){
         this.drawChar(old, ' ', "#000000");
-        this.drawChar(player.getPosition(), player.getName().charAt(0), "#FF8FF4");
+        int x = player.getPosition().getX()+Character.getNumericValue(player.getName().charAt(0));
+        int y = player.getPosition().getY();
+        this.drawChar(new Position(x,y), player.getName().charAt(0), "#FF8FF4");
     }
 
 
