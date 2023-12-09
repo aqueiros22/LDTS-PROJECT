@@ -18,7 +18,7 @@ public class Player{
 
     public Player(String name, Position pos) {
         this.name = name;
-        this.money = 999999999; // Initial balance for each player
+        this.money = 2000;
         this.ownedProperties = new ArrayList<>();
         this.position=pos;
     }
@@ -102,21 +102,27 @@ public class Player{
         return index;
     }
 
-    public boolean isBankrupt() {
-        if (money <= 0) {
-            sellProperties();
-        }
-        return money <= 0;
-    }
 
-    private void sellProperties() {
-        while (money <= 0 && !ownedProperties.isEmpty()) {
+    public boolean sellPropertiesUntilAffordable(int amountNeeded) {
+        while (money < amountNeeded && !ownedProperties.isEmpty()) {
             IndividualProperty propertyToSell = ownedProperties.remove(0);
             int salePrice = propertyToSell.calculatePrice();
             money += salePrice;
             System.out.println(name + " sold " + propertyToSell.getName() + " for " + salePrice + " money.");
             propertyToSell.setOwner(null);
         }
+        return money >= amountNeeded;
+    }
+
+    public boolean isBankrupt(int amountNeeded) {
+        if (money < amountNeeded) {
+            boolean soldProperties = sellPropertiesUntilAffordable(amountNeeded);
+            if (!soldProperties) {
+                System.out.println(name + " is bankrupt!");
+                return true;
+            }
+        }
+        return false;
     }
     public boolean buyProperty(IndividualProperty property) {
         if (property == null || property.getOwner() != null) {
@@ -136,5 +142,17 @@ public class Player{
             return false;
         }
     }
+    public void resetJailCount() {
+        jailCount = 0;
+    }
+
+    public void incrementJailCount() {
+        jailCount++;
+    }
+
+    public int getJailCount() {
+        return jailCount;
+    }
+
 }
 
