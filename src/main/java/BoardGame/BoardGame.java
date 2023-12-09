@@ -119,7 +119,7 @@ public class BoardGame {
                         graphics.drawText(new Position(16, 28), "Lucky you! Receive " + drawn.getValue() + "€ from the bank!", "#FFFFFF");
                     if (drawn.getValue() < 0)
                         graphics.drawText(new Position(16, 28), "You got unlucky. Pay " + Math.abs(drawn.getValue()) + "€ to the bank.", "#FFFFFF");
-                    player.receivePayment(drawn.getValue());
+                    player.pay(drawn.getValue());
                 } else if (drawn.getType().equals("Free")) {
                     graphics.drawText(new Position(16, 28), "You got very lucky! Receive a Get Out of Jail Card!", "#FFFFFF");
                     graphics.refresh();

@@ -44,7 +44,15 @@ public class Player{
     }
 
     public void pay(int value) {
+        if (money < value) {
+            boolean soldProperties = sellPropertiesUntilAffordable(value);
+            if (!soldProperties) {
+                System.out.println(name + " is bankrupt!");
+                return;
+            }
+        }
         money -= value;
+        System.out.println(name + " paid " + value + " money.");
     }
 
     public void receivePayment(int value) {
