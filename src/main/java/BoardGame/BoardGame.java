@@ -66,7 +66,7 @@ public class BoardGame {
             this.movePlayer(currentPlayer, firstRoll+secondRoll);
             graphics.redrawPlayer(oldPlayerPosition, currentPlayer);
             graphics.refresh();
-            graphics.drawText(new Position(16,26), "You landed on !", "#FFFFFF");
+            graphics.drawText(new Position(16,26), "You landed on "+getLandingName(currentPlayer)+"!", "#FFFFFF");
             this.handleBoardPosition(currentPlayer);
             graphics.drawText(new Position(16,31), "Turn ended.", "#FFFFFF");
             graphics.refresh();
@@ -76,6 +76,14 @@ public class BoardGame {
         }
         turn++;
         totalturns++;
+    }
+
+    public String getLandingName(Player player){
+        int index= player.getIndex();
+        List<Integer> specialIndexes = new ArrayList<>(Arrays.asList(0,4,7,11,14,18,21,25));
+        List<Integer> houseIndexes = new ArrayList<>(Arrays.asList(1,2,3,5,6,8,9,10,12,13,15,16,17,19,20,22,23,24,26,27));
+        if (specialIndexes.contains(index)) return board.getSpecials().get(specialIndexes.indexOf(index)).getName();
+        else return board.getProperties().get(houseIndexes.indexOf(index)).getName();
     }
 
     public void movePlayer(Player player, int steps) throws IOException {
