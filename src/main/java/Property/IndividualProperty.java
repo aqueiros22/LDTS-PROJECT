@@ -20,6 +20,7 @@ public class IndividualProperty extends Cell implements MonopolyProperty{
 
     @Override
     public void displayInfo() {
+        System.out.println("Name:" + getName());
         System.out.println("Price: $" + price);
         System.out.println("Rent: $" + rent);
     }
