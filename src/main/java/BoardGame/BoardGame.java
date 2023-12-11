@@ -48,6 +48,7 @@ public class BoardGame {
     public void playTurn() throws IOException {
         Player currentPlayer = players.get(turn%2);
         graphics.drawText(new Position(16,21), "It's Player "+currentPlayer.getName()+"'s turn!", "#FFFFFF");
+        graphics.drawText(new Position(72,10), "Player" +currentPlayer.getName() + " money:" + currentPlayer.getMoney(), "#FFFFFF");
         graphics.refresh();
         try{
             Thread.sleep(2000);
