@@ -69,6 +69,7 @@ public class BoardGame {
             graphics.refresh();
             graphics.drawText(new Position(16,26), "You landed on !", "#FFFFFF");
             this.handleBoardPosition(currentPlayer);
+            graphics.drawText(new Position(72,10), "Player" +currentPlayer.getName() + " money:" + currentPlayer.getMoney(), "#FFFFFF");
             graphics.drawText(new Position(16,31), "Turn ended.", "#FFFFFF");
             graphics.refresh();
             try{
