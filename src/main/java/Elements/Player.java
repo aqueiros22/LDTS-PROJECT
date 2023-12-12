@@ -47,12 +47,10 @@ public class Player{
         if (money < value) {
             boolean soldProperties = sellPropertiesUntilAffordable(value);
             if (!soldProperties) {
-                System.out.println(name + " is bankrupt!");
                 return;
             }
         }
         money -= value;
-        System.out.println(name + " paid " + value + " money.");
     }
 
     public void receivePayment(int value) {
@@ -116,7 +114,6 @@ public class Player{
             IndividualProperty propertyToSell = ownedProperties.remove(0);
             int salePrice = propertyToSell.calculatePrice();
             money += salePrice;
-            System.out.println(name + " sold " + propertyToSell.getName() + " for " + salePrice + " money.");
             propertyToSell.setOwner(null);
         }
         return money >= amountNeeded;
@@ -126,30 +123,12 @@ public class Player{
         if (money < amountNeeded) {
             boolean soldProperties = sellPropertiesUntilAffordable(amountNeeded);
             if (!soldProperties) {
-                System.out.println(name + " is bankrupt!");
                 return true;
             }
         }
         return false;
     }
-    public boolean buyProperty(IndividualProperty property) {
-        if (property == null || property.getOwner() != null) {
-            return false;
-        }
 
-        int propertyPrice = property.calculatePrice();
-
-        if (money >= propertyPrice) {
-            pay(propertyPrice);
-            property.setOwner(this);
-            addPlayerProperty(property);
-            System.out.println(name + " bought " + property.getName() + " for $" + propertyPrice);
-            return true;
-        } else {
-            System.out.println(name + " doesn't have enough money to buy " + property.getName());
-            return false;
-        }
-    }
     public void resetJailCount() {
         jailCount = 0;
     }
@@ -162,5 +141,9 @@ public class Player{
         return jailCount;
     }
 
+    public void clearProperties(){
+        for(IndividualProperty property : this.ownedProperties){
+            this.receivePayment(property.calculatePrice());
+        }
+    }
 }
-

@@ -10,7 +10,6 @@ import Positions.Position;
 import Property.IndividualProperty;
 import com.googlecode.lanterna.input.KeyStroke;
 
-import javax.swing.*;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
@@ -24,8 +23,9 @@ public class BoardGame {
     private Board board;
     private List<Player> players = new ArrayList<>();
     private int turn;
-    private int totalturns;
-    private Dice dice = new Dice();
+    private int totalTurns;
+    private List<Player> winners = new ArrayList<>();
+    private final Dice dice = new Dice();
     public BoardGame(LanternaGUI graphics) {
         this.graphics=graphics;
         this.board = new Board();
@@ -34,7 +34,7 @@ public class BoardGame {
         this.players.add(p1);
         this.players.add(p2);
         this.turn = 0;
-        this.totalturns = 0;
+        this.totalTurns = 0;
     }
     public Board getBoard() {
         return board;
@@ -45,39 +45,55 @@ public class BoardGame {
 
     public LanternaGUI getGraphics(){ return graphics; }
 
+    public List<Player> getWinners(){ return winners; }
+
+    public void wait(int time){
+        try{
+            Thread.sleep(time);
+        } catch (InterruptedException e) {}
+    }
+
     public void playTurn() throws IOException {
         Player currentPlayer = players.get(turn%2);
         graphics.drawText(new Position(16,21), "It's Player "+currentPlayer.getName()+"'s turn!", "#FFFFFF");
         graphics.drawText(new Position(72,10), "Player" +currentPlayer.getName() + " money:" + currentPlayer.getMoney(), "#FFFFFF");
         graphics.refresh();
-        try{
-            Thread.sleep(2000);
-        } catch (InterruptedException e) {}
         dice.roll();
         int firstRoll = dice.getRoll1();
         int secondRoll = dice.getRoll2();
+        wait(2000);
         if(currentPlayer.isInJail()){ handleInJail(currentPlayer, firstRoll, secondRoll); }
         if(!currentPlayer.isInJail()){
             graphics.drawText(new Position(16,24), "You rolled a "+(firstRoll+secondRoll)+" ("+firstRoll+"+"+secondRoll+")!", "#FFFFFF");
             graphics.refresh();
-            try{
-                Thread.sleep(2500);
-            } catch (InterruptedException e) {}
+            wait(2500);
             Position oldPlayerPosition = currentPlayer.getPosition();
             this.movePlayer(currentPlayer, firstRoll+secondRoll);
             graphics.redrawPlayer(oldPlayerPosition, currentPlayer);
             graphics.refresh();
-            graphics.drawText(new Position(16,26), "You landed on !", "#FFFFFF");
+            graphics.drawText(new Position(16,26), "You landed on "+getLandingName(currentPlayer)+"!", "#FFFFFF");
             this.handleBoardPosition(currentPlayer);
             graphics.drawText(new Position(72,10), "Player" +currentPlayer.getName() + " money:" + currentPlayer.getMoney(), "#FFFFFF");
             graphics.drawText(new Position(16,31), "Turn ended.", "#FFFFFF");
             graphics.refresh();
-            try{
-                Thread.sleep(2000);
-            } catch (InterruptedException e) {}
+            wait(1500);
+        }
+        if(currentPlayer.getMoney()<0){
+            winners.add(players.get(turn%2));
         }
         turn++;
-        totalturns++;
+        totalTurns++;
+        if(totalTurns == 40){
+            calculateWinners();
+        }
+    }
+
+    public String getLandingName(Player player){
+        int index= player.getIndex();
+        List<Integer> specialIndexes = new ArrayList<>(Arrays.asList(0,4,7,11,14,18,21,25));
+        List<Integer> houseIndexes = new ArrayList<>(Arrays.asList(1,2,3,5,6,8,9,10,12,13,15,16,17,19,20,22,23,24,26,27));
+        if (specialIndexes.contains(index)) return board.getSpecials().get(specialIndexes.indexOf(index)).getName();
+        else return board.getProperties().get(houseIndexes.indexOf(index)).getName();
     }
 
     public void movePlayer(Player player, int steps) throws IOException {
@@ -108,12 +124,14 @@ public class BoardGame {
             case 7:
                 graphics.drawText(new Position(16, 27), "Just visiting jail!", "#FFFFFF");
                 graphics.refresh();
+                wait(1500);
                 break;
             case 4:
             case 11:
             case 18:
                 graphics.drawText(new Position(16, 27), "You draw a card!", "#FFFFFF");
                 graphics.refresh();
+                wait(1500);
                 Chance chance = (Chance) this.board.getSpecials().get(1);
                 Card drawn = chance.drawCard();
                 if (drawn.getType().equals("Money")) {
@@ -121,7 +139,7 @@ public class BoardGame {
                         graphics.drawText(new Position(16, 28), "Lucky you! Receive " + drawn.getValue() + "€ from the bank!", "#FFFFFF");
                     if (drawn.getValue() < 0)
                         graphics.drawText(new Position(16, 28), "You got unlucky. Pay " + Math.abs(drawn.getValue()) + "€ to the bank.", "#FFFFFF");
-                    player.pay(drawn.getValue());
+                    player.receivePayment(drawn.getValue());
                 } else if (drawn.getType().equals("Free")) {
                     graphics.drawText(new Position(16, 28), "You got very lucky! Receive a Get Out of Jail Card!", "#FFFFFF");
                     graphics.refresh();
@@ -134,12 +152,14 @@ public class BoardGame {
                     player.setIndex(jail.getIndex());
                     player.setPosition(jail.getPosition());
                 }
+                wait(1500);
                 break;
             case 14:
                 Parking parking = (Parking) this.board.getSpecials().get(4);
                 graphics.drawText(new Position(16, 28), "You get " + parking.getParkingMoney() + "€ from parking!", "#FFFFFF");
                 graphics.refresh();
                 parking.activate(player);
+                wait(1500);
                 break;
             case 21:
                 graphics.drawText(new Position(16, 28), "The police caught you doing something very bad. Go To Jail!", "#FFFFFF");
@@ -148,6 +168,7 @@ public class BoardGame {
                 player.setInJail(true);
                 player.setIndex(jail.getIndex());
                 player.setPosition(jail.getPosition());
+                wait(1500);
                 break;
             case 25:
                 Tax tax = (Tax) this.board.getSpecials().get(7);
@@ -156,6 +177,7 @@ public class BoardGame {
                 Parking park = (Parking) this.board.getSpecials().get(4);
                 player.pay(tax.getPrice());
                 park.addMoney(tax.getPrice());
+                wait(1500);
                 break;
             default:
                 List<Integer> houseIndexes = new ArrayList<>(Arrays.asList(1, 2, 3, 5, 6, 8, 9, 10, 12, 13, 15, 16, 17, 19, 20, 22, 23, 24, 26, 27));
@@ -176,10 +198,13 @@ public class BoardGame {
                                 graphics.refresh();
                                 player.pay(house.calculatePrice());
                                 house.setOwner(player);
+                                player.addPlayerProperty(house);
+                                wait(1500);
                                 break;
                             case 'n':
                                 graphics.drawText(new Position(16, 28), "You don't buy " + house.getName() + ".", "#FFFFFF");
                                 graphics.refresh();
+                                wait(1500);
                                 break;
                         }
                     }
@@ -188,19 +213,25 @@ public class BoardGame {
                         if (player.getMoney() >= house.calculateRent()) {
                             graphics.drawText(new Position(16, 27), "You have to pay " + house.calculateRent() + " to " + house.getOwner().getName(), "#FFFFFF");
                             graphics.refresh();
+                            wait(1500);
                             player.pay(house.calculateRent());
                             house.getOwner().receivePayment(house.calculateRent());
                             graphics.drawText(new Position(16, 28), "Rent paid to " + house.getOwner().getName() + ".", "#FFFFFF");
+                            wait(1500);
                             graphics.refresh();
                         } else {
                             graphics.drawText(new Position(16, 27), "You don't have enough money to pay rent to " + house.getOwner().getName(), "#FFFFFF");
                             graphics.refresh();
+                            wait(1500);
                             if (player.isBankrupt(house.calculateRent())) {
                                 graphics.drawText(new Position(16, 28), "Game over - Player is bankrupt!", "#FFFFFF");
                                 graphics.refresh();
+                                wait(2000);
+                                winners.add(players.get((turn+1)%2));
                             } else {
                                 graphics.drawText(new Position(16, 28), "You sold properties and can now pay rent.", "#FFFFFF");
                                 graphics.refresh();
+                                wait(1500);
                             }
                         }
                     }
@@ -215,17 +246,20 @@ public class BoardGame {
             graphics.refresh();
             player.setInJail(false);
             player.resetJailCount();
+            wait(1500);
         } else if (player.getOutOfJailCards() > 0) {
             graphics.drawText(new Position(16, 22), "You use a card to leave jail!", "#FFFFFF");
             graphics.refresh();
             player.incrementOutOfJailCards(-1);
             player.setInJail(false);
             player.resetJailCount();
+            wait(1500);
         } else if (roll1 == roll2) {
             graphics.drawText(new Position(16, 22), "You rolled a double, you are free from jail!", "#FFFFFF");
             graphics.refresh();
             player.setInJail(false);
             player.resetJailCount();
+            wait(1500);
         } else if (player.getMoney() > 100) {
             graphics.drawText(new Position(16, 22), "Pay 100€ to leave jail? (Y/N)", "#FFFFFF");
             graphics.refresh();
@@ -236,16 +270,13 @@ public class BoardGame {
                 choice = (key != null) ? Character.toLowerCase(key.getCharacter()) : ' ';
             } while (choice != 'y' && choice != 'n');
             switch (choice) {
-                default:
-                    graphics.drawText(new Position(16, 23), "Invalid choice. Please enter 'Y' or 'N'.", "#FFFFFF");
-                    graphics.refresh();
-                    break;
                 case 'y':
                     graphics.drawText(new Position(16, 23), "You paid 100€ to leave jail!", "#FFFFFF");
                     graphics.refresh();
                     player.pay(100);
                     player.setInJail(false);
                     player.resetJailCount();
+                    wait(1500);
                     break;
                 case 'n':
                     graphics.drawText(new Position(16, 23), "You stay in jail.", "#FFFFFF");
@@ -257,10 +288,17 @@ public class BoardGame {
         }
     }
 
-    public boolean isGameOver(){
-        if (totalturns > 40) return true;
-        //if (players.get(turn).isBankrupt()) return true;
-        return false;
+    public void calculateWinners(){
+        Player p1 = players.get(0);
+        Player p2 = players.get(1);
+        p1.clearProperties();
+        p2.clearProperties();
+        if(p1.getMoney()==p2.getMoney()){
+            winners.add(p1);
+            winners.add(p2);
+        }
+        else if(p1.getMoney()>p2.getMoney()) winners.add(p1);
+        else winners.add(p2);
     }
 
     public void drawBoard() throws IOException {
