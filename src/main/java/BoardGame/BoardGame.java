@@ -103,6 +103,8 @@ public class BoardGame {
             graphics.drawText(new Position(16,25), "You receive 200!", "#FFFFFF");
             graphics.refresh();
             player.receivePayment(200);
+            graphics.drawText(new Position(72,10), "Player" +player.getName() + " money:" + player.getMoney(), "#FFFFFF");
+            graphics.refresh();
             index=index%28;
         }
         player.setIndex(index);
