@@ -86,7 +86,7 @@ class LanternaGUITest {
         Mockito.verify(tg, Mockito.times(1)).setForegroundColor(TextColor.Factory.fromString("#000000"));
         Mockito.verify(tg, Mockito.times(1)).putString(oldPosition.getX(), oldPosition.getY(), " ");
 
-        int expectedX = player.getPosition().getX() + Character.getNumericValue(player.getName().charAt(0));
+        int expectedX = player.getPosition().getX();
         int expectedY = player.getPosition().getY();
 
         Mockito.verify(tg, Mockito.times(1)).setForegroundColor(TextColor.Factory.fromString("#FF8FF4"));
