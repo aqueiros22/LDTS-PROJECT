@@ -339,6 +339,8 @@ public class BoardGame {
                     player.pay(100);
                     player.setInJail(false);
                     player.resetJailCount();
+                    graphics.drawText(new Position(72,10), "Player" +player.getName() + " money:" + player.getMoney(), "#FFFFFF");
+                    graphics.refresh();
                     wait(1500);
                     break;
                 case 'n':
