@@ -148,12 +148,5 @@ public class Player{
             property.setOwner(null);
         }
     }
-    public boolean hasCompleteGroup(String group) {
-        for (IndividualProperty property : ownedProperties) {
-            if (property.getGroup().equals(group) && property.getOwner() != this) {
-                return false;
-            }
-        }
-        return true;
-    }
+
 }

@@ -44,4 +44,5 @@ public class GroupProperty implements MonopolyProperty {
         }
         return totalPrice;
     }
+
 }
