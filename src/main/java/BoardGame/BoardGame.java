@@ -145,10 +145,14 @@ public class BoardGame {
                     if (drawn.getValue() > 0) {
                         graphics.drawText(new Position(16, 28), "Lucky you! Receive " + drawn.getValue() + " from the bank!", "#FFFFFF");
                         player.receivePayment(drawn.getValue());
+                        graphics.drawText(new Position(72,10), "Player" +player.getName() + " money:" + player.getMoney(), "#FFFFFF");
+                        graphics.refresh();
                     }
                     else if (drawn.getValue() < 0) {
                         graphics.drawText(new Position(16, 28), "You got unlucky. Pay " + Math.abs(drawn.getValue()) + " to the bank.", "#FFFFFF");
                         player.pay(Math.abs(drawn.getValue()));
+                        graphics.drawText(new Position(72,10), "Player" +player.getName() + " money:" + player.getMoney(), "#FFFFFF");
+                        graphics.refresh();
                     }
                 } else if (drawn.getType().equals("Free")) {
                     graphics.drawText(new Position(16, 28), "You got very lucky! Receive a Get Out of Jail Card!", "#FFFFFF");
@@ -172,6 +176,8 @@ public class BoardGame {
                 graphics.drawText(new Position(16, 28), "You get " + parking.getParkingMoney() + " from parking!", "#FFFFFF");
                 graphics.refresh();
                 parking.activate(player);
+                graphics.drawText(new Position(72,10), "Player" +player.getName() + " money:" + player.getMoney(), "#FFFFFF");
+                graphics.refresh();
                 wait(1500);
                 break;
             case 21:
@@ -193,6 +199,8 @@ public class BoardGame {
                 Parking park = (Parking) this.board.getSpecials().get(4);
                 player.pay(tax.getPrice());
                 park.addMoney(tax.getPrice());
+                graphics.drawText(new Position(72,10), "Player" +player.getName() + " money:" + player.getMoney(), "#FFFFFF");
+                graphics.refresh();
                 wait(1500);
                 break;
             default:
@@ -215,6 +223,8 @@ public class BoardGame {
                                 player.pay(house.calculatePrice());
                                 house.setOwner(player);
                                 player.addPlayerProperty(house);
+                                graphics.drawText(new Position(72,10), "Player" +player.getName() + " money:" + player.getMoney(), "#FFFFFF");
+                                graphics.refresh();
                                 wait(1500);
                                 break;
                             case 'n':
@@ -236,6 +246,8 @@ public class BoardGame {
                                 player.pay(doubleRent);
                                 house.getOwner().receivePayment(doubleRent);
                                 graphics.drawText(new Position(16, 28), "Rent paid to Player " + house.getOwner().getName() + ".", "#FFFFFF");
+                                graphics.drawText(new Position(72,10), "Player" +player.getName() + " money:" + player.getMoney(), "#FFFFFF");
+                                graphics.refresh();
                                 wait(1500);
                                 graphics.refresh();
                             } else {
@@ -249,6 +261,7 @@ public class BoardGame {
                                     winners.add(players.get((turn + 1) % 2));
                                 } else {
                                     graphics.drawText(new Position(16, 28), "You sold properties and can now pay rent.", "#FFFFFF");
+                                    graphics.drawText(new Position(72,10), "Player" +player.getName() + " money:" + player.getMoney(), "#FFFFFF");
                                     graphics.refresh();
                                     wait(1500);
                                 }
@@ -261,7 +274,9 @@ public class BoardGame {
                                     wait(1500);
                                     player.pay(house.calculateRent());
                                     house.getOwner().receivePayment(house.calculateRent());
+                                    graphics.drawText(new Position(72,10), "Player" +player.getName() + " money:" + player.getMoney(), "#FFFFFF");
                                     graphics.drawText(new Position(16, 28), "Rent paid to Player " + house.getOwner().getName() + ".", "#FFFFFF");
+                                    graphics.refresh();
                                     wait(1500);
                                     graphics.refresh();
                                 } else {
@@ -275,6 +290,7 @@ public class BoardGame {
                                         winners.add(players.get((turn + 1) % 2));
                                     } else {
                                         graphics.drawText(new Position(16, 28), "You sold properties and can now pay rent.", "#FFFFFF");
+                                        graphics.drawText(new Position(72,10), "Player" +player.getName() + " money:" + player.getMoney(), "#FFFFFF");
                                         graphics.refresh();
                                         wait(1500);
                                     }
