@@ -29,8 +29,8 @@ public class BoardGame {
     public BoardGame(LanternaGUI graphics) {
         this.graphics=graphics;
         this.board = new Board();
-        Player p1 = new Player("1", new Position(99,62));
-        Player p2 = new Player("2", new Position(99,62));
+        Player p1 = new Player("1", new Position(98,62));
+        Player p2 = new Player("2", new Position(96,62));
         this.players.add(p1);
         this.players.add(p2);
         this.turn = 0;
@@ -109,11 +109,17 @@ public class BoardGame {
         List<Integer> houseIndexes = new ArrayList<>(Arrays.asList(1,2,3,5,6,8,9,10,12,13,15,16,17,19,20,22,23,24,26,27));
         if(specialIndexes.contains(index)) {
             player.setIndex(index);
-            player.setPosition(board.getSpecials().get(specialIndexes.indexOf(index)).getPosition());
+            Position toMove = this.board.getSpecials().get(specialIndexes.indexOf(index)).getPosition();
+            int toMoveX = toMove.getX()-2*Character.getNumericValue(player.getName().charAt(0))+1;
+            int toMoveY = toMove.getY();
+            player.setPosition(new Position(toMoveX, toMoveY));
         }
         else {
             player.setIndex(index);
-            player.setPosition(this.board.getProperties().get(houseIndexes.indexOf(index)).getPosition());
+            Position toMove = this.board.getProperties().get(houseIndexes.indexOf(index)).getPosition();
+            int toMoveX = toMove.getX()-2*Character.getNumericValue(player.getName().charAt(0))+1;
+            int toMoveY = toMove.getY();
+            player.setPosition(new Position(toMoveX, toMoveY));
         }
     }
     public void handleBoardPosition(Player player) throws IOException {
@@ -147,10 +153,13 @@ public class BoardGame {
                 } else {
                     graphics.drawText(new Position(16, 28), "The police caught you doing something very bad. Go To Jail!", "#FFFFFF");
                     graphics.refresh();
+                    Position oldPosition = player.getPosition();
                     Jail jail = (Jail) this.board.getSpecials().get(2);
                     player.setInJail(true);
                     player.setIndex(jail.getIndex());
-                    player.setPosition(jail.getPosition());
+                    int x = 8-2*Character.getNumericValue(player.getName().charAt(0))+1;
+                    player.setPosition(new Position(x, 62));
+                    graphics.redrawPlayer(oldPosition, player);
                 }
                 wait(1500);
                 break;
@@ -164,15 +173,18 @@ public class BoardGame {
             case 21:
                 graphics.drawText(new Position(16, 28), "The police caught you doing something very bad. Go To Jail!", "#FFFFFF");
                 graphics.refresh();
+                Position oldPosition = player.getPosition();
                 Jail jail = (Jail) this.board.getSpecials().get(2);
                 player.setInJail(true);
                 player.setIndex(jail.getIndex());
-                player.setPosition(jail.getPosition());
+                int x = 8-2*Character.getNumericValue(player.getName().charAt(0))+1;
+                player.setPosition(new Position(x, 62));
+                graphics.redrawPlayer(oldPosition, player);
                 wait(1500);
                 break;
             case 25:
                 Tax tax = (Tax) this.board.getSpecials().get(7);
-                graphics.drawText(new Position(16, 28), "The taxes caught up to you! Pay " + tax.getPrice() + "€.", "#FFFFFF");
+                graphics.drawText(new Position(16, 28), "The meal was too expensive! You spent " + tax.getPrice() + "€.", "#FFFFFF");
                 graphics.refresh();
                 Parking park = (Parking) this.board.getSpecials().get(4);
                 player.pay(tax.getPrice());
@@ -354,6 +366,14 @@ public class BoardGame {
         Position p2 = this.players.get(1).getPosition();
         this.graphics.drawChar(p1, '1', "#FF8FF4");
         this.graphics.drawChar(p2, '2', "#FF8FF4");
+        for(IndividualProperty property : board.getProperties()){
+            if(property.getOwner()!=null){
+                Player owner = property.getOwner();
+                int x = property.getPosition().getX()+4;
+                int y = property.getPosition().getY()+1;
+                this.graphics.drawChar(new Position(x,y), owner.getName().charAt(0), "#FF8FF4");
+            }
+        }
         this.graphics.refresh();
     }
 }

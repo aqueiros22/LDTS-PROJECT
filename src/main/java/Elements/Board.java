@@ -72,7 +72,7 @@ public class Board {
         specialhouses.add(new Parking("PARKING", 14, new Position(8,6)));
         specialhouses.add(new Chance("CHANCE", 18, new Position(60,6)));
         specialhouses.add(new GoToJail("GO TO JAIL", 21, new Position(99,6)));
-        specialhouses.add(new Tax("TAX", 25, new Position(99,38)));
+        specialhouses.add(new Tax("GRILL", 25, new Position(99,38)));
 
         return specialhouses;
     }
@@ -93,11 +93,11 @@ public class Board {
         houses.add(new IndividualProperty("FDUP", 16, new Position(34,6), 240, 45));
         houses.add(new IndividualProperty("IPO", 17, new Position(47,6), 200, 25));
         houses.add(new IndividualProperty("FFUP", 19, new Position(73,6), 260, 50));
-        houses.add(new IndividualProperty("FCUP", 20, new Position(86,6), 260, 50));
+        houses.add(new IndividualProperty("FMUP", 20, new Position(86,6), 260, 50));
         houses.add(new IndividualProperty("FADEUP", 22, new Position(99,14), 280, 55));
         houses.add(new IndividualProperty("FEP", 23, new Position(99,22), 290, 60));
         houses.add(new IndividualProperty("HOSPITAL", 24, new Position(99,30), 200, 25));
-        houses.add(new IndividualProperty("FMUP", 26, new Position(99,46), 300, 60));
+        houses.add(new IndividualProperty("FCUP", 26, new Position(99,46), 300, 60));
         houses.add(new IndividualProperty("FEUP", 27, new Position(99,54), 400, 75));
 
         return houses;
