@@ -79,26 +79,26 @@ public class Board {
 
     public List<IndividualProperty> createHouses() {
         List<IndividualProperty> houses = new ArrayList<IndividualProperty>();
-        houses.add(new IndividualProperty("CANTINA", 1, new Position(86,62), 60, 10));
-        houses.add(new IndividualProperty("BIBLIOTECA", 2, new Position(73,62), 60, 15));
-        houses.add(new IndividualProperty("TRINDADE", 3, new Position(60, 62), 200, 25));
-        houses.add(new IndividualProperty("ICBAS", 5, new Position(34,62), 100, 20));
-        houses.add(new IndividualProperty("FLUP", 6, new Position(21,62), 120, 30));
-        houses.add(new IndividualProperty("FPCEUP", 8, new Position(8,54), 140, 30));
-        houses.add(new IndividualProperty("FBAUP", 9, new Position(8,46), 160, 40));
-        houses.add(new IndividualProperty("POLO", 10, new Position(8,38), 200, 25));
-        houses.add(new IndividualProperty("FAUP", 12, new Position(8,22), 180, 40));
-        houses.add(new IndividualProperty("FCNAUP", 13, new Position(8,14), 200, 45));
-        houses.add(new IndividualProperty("FMDUP", 15, new Position(21,6), 220, 45));
-        houses.add(new IndividualProperty("FDUP", 16, new Position(34,6), 240, 45));
-        houses.add(new IndividualProperty("IPO", 17, new Position(47,6), 200, 25));
-        houses.add(new IndividualProperty("FFUP", 19, new Position(73,6), 260, 50));
-        houses.add(new IndividualProperty("FMUP", 20, new Position(86,6), 260, 50));
-        houses.add(new IndividualProperty("FADEUP", 22, new Position(99,14), 280, 55));
-        houses.add(new IndividualProperty("FEP", 23, new Position(99,22), 290, 60));
-        houses.add(new IndividualProperty("HOSPITAL", 24, new Position(99,30), 200, 25));
-        houses.add(new IndividualProperty("FCUP", 26, new Position(99,46), 300, 60));
-        houses.add(new IndividualProperty("FEUP", 27, new Position(99,54), 400, 75));
+        houses.add(new IndividualProperty("CANTINA", 1, new Position(86,61), 60, 10));
+        houses.add(new IndividualProperty("BIBLIOTECA", 2, new Position(73,61), 60, 15));
+        houses.add(new IndividualProperty("TRINDADE", 3, new Position(60, 61), 200, 25));
+        houses.add(new IndividualProperty("ICBAS", 5, new Position(34,61), 100, 20));
+        houses.add(new IndividualProperty("FLUP", 6, new Position(21,61), 120, 30));
+        houses.add(new IndividualProperty("FPCEUP", 8, new Position(8,53), 140, 30));
+        houses.add(new IndividualProperty("FBAUP", 9, new Position(8,45), 160, 40));
+        houses.add(new IndividualProperty("POLO", 10, new Position(8,37), 200, 25));
+        houses.add(new IndividualProperty("FAUP", 12, new Position(8,21), 180, 40));
+        houses.add(new IndividualProperty("FCNAUP", 13, new Position(8,13), 200, 45));
+        houses.add(new IndividualProperty("FMDUP", 15, new Position(21,5), 220, 45));
+        houses.add(new IndividualProperty("FDUP", 16, new Position(34,5), 240, 45));
+        houses.add(new IndividualProperty("IPO", 17, new Position(47,5), 200, 25));
+        houses.add(new IndividualProperty("FFUP", 19, new Position(73,5), 260, 50));
+        houses.add(new IndividualProperty("FMUP", 20, new Position(86,5), 260, 50));
+        houses.add(new IndividualProperty("FADEUP", 22, new Position(99,13), 280, 55));
+        houses.add(new IndividualProperty("FEP", 23, new Position(99,21), 290, 60));
+        houses.add(new IndividualProperty("HOSPITAL", 24, new Position(99,29), 200, 25));
+        houses.add(new IndividualProperty("FCUP", 26, new Position(99,45), 300, 60));
+        houses.add(new IndividualProperty("FEUP", 27, new Position(99,53), 400, 75));
 
         return houses;
     }

@@ -29,8 +29,8 @@ public class BoardGame {
     public BoardGame(LanternaGUI graphics) {
         this.graphics=graphics;
         this.board = new Board();
-        Player p1 = new Player("1", new Position(98,62));
-        Player p2 = new Player("2", new Position(96,62));
+        Player p1 = new Player("1", new Position(98,61));
+        Player p2 = new Player("2", new Position(96,61));
         this.players.add(p1);
         this.players.add(p2);
         this.turn = 0;
@@ -83,7 +83,7 @@ public class BoardGame {
         }
         turn++;
         totalTurns++;
-        if(totalTurns == 40){
+        if(totalTurns == 30){
             calculateWinners();
         }
     }
@@ -370,7 +370,7 @@ public class BoardGame {
             if(property.getOwner()!=null){
                 Player owner = property.getOwner();
                 int x = property.getPosition().getX()+4;
-                int y = property.getPosition().getY()+1;
+                int y = property.getPosition().getY()+2;
                 this.graphics.drawChar(new Position(x,y), owner.getName().charAt(0), "#FF8FF4");
             }
         }
