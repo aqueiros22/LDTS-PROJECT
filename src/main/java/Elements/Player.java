@@ -142,13 +142,15 @@ public class Player{
     }
 
     public void clearProperties(){
-        for(IndividualProperty property : this.ownedProperties){
-            this.receivePayment(property.calculatePrice());
+        while(!ownedProperties.isEmpty()){
+            IndividualProperty property = ownedProperties.remove(0);
+            money+=property.calculatePrice();
+            property.setOwner(null);
         }
     }
-    public boolean hasCompleteGroup(GroupProperty group) {
+    public boolean hasCompleteGroup(String group) {
         for (IndividualProperty property : ownedProperties) {
-            if (property.getGroup() == group && property.getOwner() != this) {
+            if (property.getGroup().equals(group) && property.getOwner() != this) {
                 return false;
             }
         }

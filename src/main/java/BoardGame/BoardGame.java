@@ -59,8 +59,8 @@ public class BoardGame {
         graphics.drawText(new Position(72,10), "Player" +currentPlayer.getName() + " money:" + currentPlayer.getMoney(), "#FFFFFF");
         graphics.refresh();
         dice.roll();
-        int firstRoll = dice.getRoll1();
-        int secondRoll = dice.getRoll2();
+        int firstRoll = 2;
+        int secondRoll = 2;
         wait(2000);
         if(currentPlayer.isInJail()){ handleInJail(currentPlayer, firstRoll, secondRoll); }
         if(!currentPlayer.isInJail()){
@@ -79,11 +79,12 @@ public class BoardGame {
             wait(1500);
         }
         if(currentPlayer.getMoney()<0){
-            winners.add(players.get(turn%2));
+            currentPlayer.clearProperties();
+            if(currentPlayer.getMoney()<0) winners.add(players.get(turn%2));
         }
         turn++;
         totalTurns++;
-        if(totalTurns == 30){
+        if(totalTurns == 20){
             calculateWinners();
         }
     }
@@ -141,11 +142,14 @@ public class BoardGame {
                 Chance chance = (Chance) this.board.getSpecials().get(1);
                 Card drawn = chance.drawCard();
                 if (drawn.getType().equals("Money")) {
-                    if (drawn.getValue() > 0)
+                    if (drawn.getValue() > 0) {
                         graphics.drawText(new Position(16, 28), "Lucky you! Receive " + drawn.getValue() + " from the bank!", "#FFFFFF");
-                    if (drawn.getValue() < 0)
+                        player.receivePayment(drawn.getValue());
+                    }
+                    else if (drawn.getValue() < 0) {
                         graphics.drawText(new Position(16, 28), "You got unlucky. Pay " + Math.abs(drawn.getValue()) + " to the bank.", "#FFFFFF");
-                    player.receivePayment(drawn.getValue());
+                        player.pay(Math.abs(drawn.getValue()));
+                    }
                 } else if (drawn.getType().equals("Free")) {
                     graphics.drawText(new Position(16, 28), "You got very lucky! Receive a Get Out of Jail Card!", "#FFFFFF");
                     graphics.refresh();

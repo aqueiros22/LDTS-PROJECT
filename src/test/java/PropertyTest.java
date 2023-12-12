@@ -72,8 +72,8 @@ class PropertyTest {
     void testAddProperty() {
         GroupProperty groupProperty = new GroupProperty("Test Group");
 
-        IndividualProperty realProperty1 = new IndividualProperty("Real Property 1", 1, new Position(0, 0), 200, 50);
-        IndividualProperty realProperty2 = new IndividualProperty("Real Property 2", 2, new Position(0, 0), 100, 20);
+        IndividualProperty realProperty1 = new IndividualProperty("Real Property 1", 1, new Position(0, 0), 200, 50, "Test Group");
+        IndividualProperty realProperty2 = new IndividualProperty("Real Property 2", 2, new Position(0, 0), 100, 20, "Test Group");
 
         groupProperty.addProperty(realProperty1);
         groupProperty.addProperty(realProperty2);

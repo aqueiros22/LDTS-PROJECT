@@ -8,15 +8,15 @@ public class IndividualProperty extends Cell implements MonopolyProperty{
     private int price;
     private int rent;
     private Player owner;
-    private GroupProperty group;
+    private String group;
 
 
-    public IndividualProperty(String name, int index, Position position, int price, int rent) {
+    public IndividualProperty(String name, int index, Position position, int price, int rent, String group) {
         super(name, index, position);
         this.price = price;
         this.rent = rent;
         this.owner = null;
-        this.group = null;
+        this.group=group;
     }
 
     @Override
@@ -42,10 +42,10 @@ public class IndividualProperty extends Cell implements MonopolyProperty{
     public void setOwner(Player owner) {
         this.owner = owner;
     }
-    public GroupProperty getGroup() {
+    public String getGroup() {
         return group;
     }
-    public void setGroup(GroupProperty group) {
+    public void setGroup(String group) {
         this.group = group;
     }
 }
