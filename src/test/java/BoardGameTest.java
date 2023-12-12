@@ -45,7 +45,7 @@ class BoardGameTest {
     }
 
     @Test
-    void calculateWinnersShouldSetWinnersCorrectly() {
+    void calculateWinnersLogic() {
         MockitoAnnotations.openMocks(this);
         boardGame = new BoardGame(graphics);
         Player player1 = boardGame.getPlayers().get(0);
