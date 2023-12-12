@@ -146,4 +146,12 @@ public class Player{
             this.receivePayment(property.calculatePrice());
         }
     }
+    public boolean hasCompleteGroup(GroupProperty group) {
+        for (IndividualProperty property : ownedProperties) {
+            if (property.getGroup() == group && property.getOwner() != this) {
+                return false;
+            }
+        }
+        return true;
+    }
 }

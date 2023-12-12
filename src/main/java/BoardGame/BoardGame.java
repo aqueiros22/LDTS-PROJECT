@@ -157,7 +157,7 @@ public class BoardGame {
                     Jail jail = (Jail) this.board.getSpecials().get(2);
                     player.setInJail(true);
                     player.setIndex(jail.getIndex());
-                    int x = 8-2*Character.getNumericValue(player.getName().charAt(0))+1;
+                    int x = 8 - 2 * Character.getNumericValue(player.getName().charAt(0)) + 1;
                     player.setPosition(new Position(x, 62));
                     graphics.redrawPlayer(oldPosition, player);
                 }
@@ -177,7 +177,7 @@ public class BoardGame {
                 Jail jail = (Jail) this.board.getSpecials().get(2);
                 player.setInJail(true);
                 player.setIndex(jail.getIndex());
-                int x = 8-2*Character.getNumericValue(player.getName().charAt(0))+1;
+                int x = 8 - 2 * Character.getNumericValue(player.getName().charAt(0)) + 1;
                 player.setPosition(new Position(x, 62));
                 graphics.redrawPlayer(oldPosition, player);
                 wait(1500);
@@ -222,35 +222,66 @@ public class BoardGame {
                     }
                 } else {
                     if (house.getOwner() != player) {
-                        if (player.getMoney() >= house.calculateRent()) {
-                            graphics.drawText(new Position(16, 27), "You have to pay " + house.calculateRent() + " to " + house.getOwner().getName(), "#FFFFFF");
-                            graphics.refresh();
-                            wait(1500);
-                            player.pay(house.calculateRent());
-                            house.getOwner().receivePayment(house.calculateRent());
-                            graphics.drawText(new Position(16, 28), "Rent paid to " + house.getOwner().getName() + ".", "#FFFFFF");
-                            wait(1500);
-                            graphics.refresh();
-                        } else {
-                            graphics.drawText(new Position(16, 27), "You don't have enough money to pay rent to " + house.getOwner().getName(), "#FFFFFF");
-                            graphics.refresh();
-                            wait(1500);
-                            if (player.isBankrupt(house.calculateRent())) {
-                                graphics.drawText(new Position(16, 28), "Game over - Player is bankrupt!", "#FFFFFF");
-                                graphics.refresh();
-                                wait(2000);
-                                winners.add(players.get((turn+1)%2));
-                            } else {
-                                graphics.drawText(new Position(16, 28), "You sold properties and can now pay rent.", "#FFFFFF");
+                        Player otherPlayer = house.getOwner();
+                        if (otherPlayer.hasCompleteGroup(house.getGroup())) {
+                            int doubleRent = house.calculateRent() * 2;
+                            if (player.getMoney() >= doubleRent) {
+                                graphics.drawText(new Position(16, 27), "You have to pay " + doubleRent + " to " + house.getOwner().getName(), "#FFFFFF");
                                 graphics.refresh();
                                 wait(1500);
+                                player.pay(house.calculateRent());
+                                house.getOwner().receivePayment(house.calculateRent());
+                                graphics.drawText(new Position(16, 28), "Rent paid to " + house.getOwner().getName() + ".", "#FFFFFF");
+                                wait(1500);
+                                graphics.refresh();
+                            } else {
+                                graphics.drawText(new Position(16, 27), "You don't have enough money to pay rent to " + house.getOwner().getName(), "#FFFFFF");
+                                graphics.refresh();
+                                wait(1500);
+                                if (player.isBankrupt(house.calculateRent())) {
+                                    graphics.drawText(new Position(16, 28), "Game over - Player is bankrupt!", "#FFFFFF");
+                                    graphics.refresh();
+                                    wait(2000);
+                                    winners.add(players.get((turn + 1) % 2));
+                                } else {
+                                    graphics.drawText(new Position(16, 28), "You sold properties and can now pay rent.", "#FFFFFF");
+                                    graphics.refresh();
+                                    wait(1500);
+                                }
                             }
+                        } else {
+                            {
+                                if (player.getMoney() >= house.calculateRent()) {
+                                    graphics.drawText(new Position(16, 27), "You have to pay " + house.calculateRent() + " to " + house.getOwner().getName(), "#FFFFFF");
+                                    graphics.refresh();
+                                    wait(1500);
+                                    player.pay(house.calculateRent());
+                                    house.getOwner().receivePayment(house.calculateRent());
+                                    graphics.drawText(new Position(16, 28), "Rent paid to " + house.getOwner().getName() + ".", "#FFFFFF");
+                                    wait(1500);
+                                    graphics.refresh();
+                                } else {
+                                    graphics.drawText(new Position(16, 27), "You don't have enough money to pay rent to " + house.getOwner().getName(), "#FFFFFF");
+                                    graphics.refresh();
+                                    wait(1500);
+                                    if (player.isBankrupt(house.calculateRent())) {
+                                        graphics.drawText(new Position(16, 28), "Game over - Player is bankrupt!", "#FFFFFF");
+                                        graphics.refresh();
+                                        wait(2000);
+                                        winners.add(players.get((turn + 1) % 2));
+                                    } else {
+                                        graphics.drawText(new Position(16, 28), "You sold properties and can now pay rent.", "#FFFFFF");
+                                        graphics.refresh();
+                                        wait(1500);
+                                    }
+                                }
+                            }
+
                         }
                     }
                 }
         }
     }
-
     public void handleInJail(Player player, int roll1, int roll2) throws IOException {
         int jailTurns = player.getJailCount();
         if (jailTurns == 3) {

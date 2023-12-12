@@ -7,8 +7,8 @@ import Positions.Position;
 public class IndividualProperty extends Cell implements MonopolyProperty{
     private int price;
     private int rent;
-
     private Player owner;
+    private GroupProperty group;
 
 
     public IndividualProperty(String name, int index, Position position, int price, int rent) {
@@ -16,6 +16,7 @@ public class IndividualProperty extends Cell implements MonopolyProperty{
         this.price = price;
         this.rent = rent;
         this.owner = null;
+        this.group = null;
     }
 
     @Override
@@ -40,5 +41,11 @@ public class IndividualProperty extends Cell implements MonopolyProperty{
 
     public void setOwner(Player owner) {
         this.owner = owner;
+    }
+    public GroupProperty getGroup() {
+        return group;
+    }
+    public void setGroup(GroupProperty group) {
+        this.group = group;
     }
 }
