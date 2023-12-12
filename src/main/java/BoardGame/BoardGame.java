@@ -59,8 +59,8 @@ public class BoardGame {
         graphics.drawText(new Position(72,10), "Player" +currentPlayer.getName() + " money:" + currentPlayer.getMoney(), "#FFFFFF");
         graphics.refresh();
         dice.roll();
-        int firstRoll = 2;
-        int secondRoll = 2;
+        int firstRoll = dice.getRoll1();
+        int secondRoll = dice.getRoll2();
         wait(2000);
         if(currentPlayer.isInJail()){ handleInJail(currentPlayer, firstRoll, secondRoll); }
         if(!currentPlayer.isInJail()){
