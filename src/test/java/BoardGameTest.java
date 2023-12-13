@@ -1,20 +1,16 @@
 import BoardGame.BoardGame;
-import Elements.Board;
-import Elements.Dice;
-import Elements.Player;
+import Elements.*;
 import GUI.LanternaGUI;
 import Positions.Position;
 import Property.IndividualProperty;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
 
-import java.awt.*;
+
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Arrays;
+
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -47,7 +43,7 @@ class BoardGameTest {
         when(player.getIndex()).thenReturn(26); // Assuming an index that triggers receivePayment logic
         when(player.getName()).thenReturn("test");
         when(player.getMoney()).thenReturn(100); // Set initial money value
-        when(player.getPosition()).thenReturn(new Position(99,62)); // Set initial position
+        when(player.getPosition()).thenReturn(new Position(99, 62)); // Set initial position
 
         LanternaGUI graphics = mock(LanternaGUI.class);
 
@@ -59,7 +55,7 @@ class BoardGameTest {
 
         // Verify that drawText and refresh methods are called as expected
         verify(graphics, times(1)).drawText(
-                eq(new Position(16,27)),
+                eq(new Position(16, 27)),
                 eq("You receive 200!"),
                 eq("#FFFFFF")
         );
@@ -81,6 +77,7 @@ class BoardGameTest {
         verify(player, times(1)).setInJail(false);
         verify(player, times(1)).resetJailCount();
     }
+
     @Test
     void jailLogicTest_PlayerSpentThreeTurns() throws IOException {
         MockitoAnnotations.openMocks(this);
@@ -109,7 +106,17 @@ class BoardGameTest {
         verify(player, times(1)).resetJailCount();
     }
 
+    @Test
+    void handleBoardPosition_JustVisitingJailTest() throws IOException {
+        MockitoAnnotations.openMocks(this);
+        Player player = mock(Player.class);
+        when(player.getIndex()).thenReturn(7);
 
+        boardGame.handleBoardPosition(player);
+
+        verify(graphics, times(1)).drawText(eq(new Position(16, 28)), eq("Just visiting jail!"), eq("#FFFFFF"));
+        verify(graphics, times(1)).refresh();
+    }
 
 }
 
