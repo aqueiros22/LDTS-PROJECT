@@ -5,8 +5,6 @@ import Elements.Player;
 import GUI.LanternaGUI;
 import Positions.Position;
 import Property.IndividualProperty;
-import com.googlecode.lanterna.screen.Screen;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -18,8 +16,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class BoardGameTest {
@@ -29,23 +26,8 @@ class BoardGameTest {
     private BoardGame boardGame;
 
 
-
     @Test
-    void jailLogic() throws IOException {
-        MockitoAnnotations.openMocks(this);
-        Player player = mock(Player.class);
-        when(player.getJailCount()).thenReturn(2);
-        when(player.getOutOfJailCards()).thenReturn(0);
-        when(player.getMoney()).thenReturn(150);
-
-        boardGame.handleInJail(player, 2, 2);
-
-        verify(graphics, Mockito.times(1)).drawText(Mockito.any(Position.class), Mockito.anyString(), Mockito.anyString());
-        verify(graphics, Mockito.times(1)).refresh();
-    }
-
-    @Test
-    void calculateWinnersLogic() {
+    void calculateWinnersLogicTest() {
         MockitoAnnotations.openMocks(this);
         boardGame = new BoardGame(graphics);
         Player player1 = boardGame.getPlayers().get(0);
@@ -58,4 +40,76 @@ class BoardGameTest {
         assertEquals(1, boardGame.getWinners().size());
         assertEquals(player2, boardGame.getWinners().get(0));
     }
+
+    @Test
+    void movePlayerGoTest() throws IOException {
+        Player player = mock(Player.class);
+        when(player.getIndex()).thenReturn(26); // Assuming an index that triggers receivePayment logic
+        when(player.getName()).thenReturn("test");
+        when(player.getMoney()).thenReturn(100); // Set initial money value
+        when(player.getPosition()).thenReturn(new Position(99,62)); // Set initial position
+
+        LanternaGUI graphics = mock(LanternaGUI.class);
+
+        // Create the BoardGame instance with the mocked objects
+        BoardGame boardGame = new BoardGame(graphics);
+
+        // Call the method you want to test
+        boardGame.movePlayer(player, 2);
+
+        // Verify that drawText and refresh methods are called as expected
+        verify(graphics, times(1)).drawText(
+                eq(new Position(16,27)),
+                eq("You receive 200!"),
+                eq("#FFFFFF")
+        );
+        verify(player, times(1)).receivePayment(200);
+        verify(graphics, times(2)).refresh();
+    }
+
+    @Test
+    void jailLogicTest_PlayerHasOutOfJailCard() throws IOException {
+        MockitoAnnotations.openMocks(this);
+        Player player = mock(Player.class);
+        when(player.getOutOfJailCards()).thenReturn(1);
+
+        boardGame.handleInJail(player, 1, 2);
+
+        verify(graphics, times(1)).drawText(eq(new Position(16, 22)), eq("You use a card to leave jail!"), eq("#FFFFFF"));
+        verify(graphics, times(1)).refresh();
+        verify(player, times(1)).incrementOutOfJailCards(-1);
+        verify(player, times(1)).setInJail(false);
+        verify(player, times(1)).resetJailCount();
+    }
+    @Test
+    void jailLogicTest_PlayerSpentThreeTurns() throws IOException {
+        MockitoAnnotations.openMocks(this);
+        Player player = mock(Player.class);
+        when(player.getJailCount()).thenReturn(3);
+
+        boardGame.handleInJail(player, 1, 2);
+
+        verify(graphics, times(1)).drawText(eq(new Position(16, 22)), eq("You have spent 3 turns in jail. You are now free!"), eq("#FFFFFF"));
+        verify(graphics, times(1)).refresh();
+        verify(player, times(1)).setInJail(false);
+        verify(player, times(1)).resetJailCount();
+    }
+
+    @Test
+    void jailLogicTest_PlayerRollsDouble() throws IOException {
+        MockitoAnnotations.openMocks(this);
+        Player player = mock(Player.class);
+        when(player.getMoney()).thenReturn(0);
+
+        boardGame.handleInJail(player, 3, 3);
+
+        verify(graphics, times(1)).drawText(eq(new Position(16, 22)), eq("You rolled a double, you are free from jail!"), eq("#FFFFFF"));
+        verify(graphics, times(1)).refresh();
+        verify(player, times(1)).setInJail(false);
+        verify(player, times(1)).resetJailCount();
+    }
+
+
+
 }
+
