@@ -171,6 +171,27 @@ public class Player{
         }
         return mortgagedProperties;
     }
+    public List<IndividualProperty> getUnmortgagedProperties() {
+        List<IndividualProperty> unmortgagedProperties = new ArrayList<>();
+        for (IndividualProperty property : ownedProperties) {
+            if (!property.isMortgaged()) {
+                unmortgagedProperties.add(property);
+            }
+        }
+        return unmortgagedProperties;
+    }
+    public boolean mortgagePropertiesUntilAffordable(int amountNeeded) {
+        List<IndividualProperty> unmortgagedProperties = getUnmortgagedProperties();
+
+        while (money < amountNeeded && !unmortgagedProperties.isEmpty()) {
+            IndividualProperty propertyToMortgage = unmortgagedProperties.remove(0);
+            int mortgageValue = propertyToMortgage.getMortgageValue();
+            money += mortgageValue;
+            propertyToMortgage.setMortgaged(true);
+        }
+
+        return money >= amountNeeded;
+    }
     public void setMoney(int money) {
         this.money = money;
     }
