@@ -26,74 +26,169 @@ public class BoardGame {
     private int totalTurns;
     private List<Player> winners = new ArrayList<>();
     private final Dice dice = new Dice();
+
     public BoardGame(LanternaGUI graphics) {
-        this.graphics=graphics;
+        this.graphics = graphics;
         this.board = new Board();
-        Player p1 = new Player("1", new Position(98,61));
-        Player p2 = new Player("2", new Position(96,61));
+        Player p1 = new Player("1", new Position(98, 61));
+        Player p2 = new Player("2", new Position(96, 61));
         this.players.add(p1);
         this.players.add(p2);
         this.turn = 0;
         this.totalTurns = 0;
     }
+
     public int getPlayerHousesInGroup(Player player, String groupName) {
         int count = 0;
         for (IndividualProperty property : board.getProperties()) {
             if (property.getOwner() == player && property.getGroup().equals(groupName)) {
-                count ++;
+                count++;
             }
         }
         return count;
     }
+
     public Board getBoard() {
         return board;
     }
+
     public List<Player> getPlayers() {
         return players;
     }
 
-    public LanternaGUI getGraphics(){ return graphics; }
+    public LanternaGUI getGraphics() {
+        return graphics;
+    }
 
-    public List<Player> getWinners(){ return winners; }
+    public List<Player> getWinners() {
+        return winners;
+    }
 
-    public void wait(int time){
-        try{
+    public void wait(int time) {
+        try {
             Thread.sleep(time);
-        } catch (InterruptedException e) {}
+        } catch (InterruptedException e) {
+        }
     }
 
     public void playTurn() throws IOException {
-        Player currentPlayer = players.get(turn%2);
-        graphics.drawText(new Position(16,21), "It's Player "+currentPlayer.getName()+"'s turn!", "#FFFFFF");
-        graphics.drawText(new Position(72,10), "Player" +currentPlayer.getName() + " money:" + currentPlayer.getMoney(), "#FFFFFF");
+        Player currentPlayer = players.get(turn % 2);
+        graphics.drawText(new Position(16, 21), "It's Player " + currentPlayer.getName() + "'s turn!", "#FFFFFF");
+        graphics.drawText(new Position(72, 10), "Player" + currentPlayer.getName() + " money:" + currentPlayer.getMoney(), "#FFFFFF");
         graphics.refresh();
-        dice.roll();
-        int firstRoll = dice.getRoll1();
-        int secondRoll = dice.getRoll2();
-        wait(2000);
-        if(currentPlayer.isInJail()){ handleInJail(currentPlayer, firstRoll, secondRoll); }
-        if(!currentPlayer.isInJail()){
-            graphics.drawText(new Position(16,24), "You rolled a "+(firstRoll+secondRoll)+" ("+firstRoll+"+"+secondRoll+")!", "#FFFFFF");
+
+
+        graphics.drawText(new Position(16, 24), "Do you want to (R)oll the dice, (M)ortgage properties", "#FFFFFF");
+        graphics.drawText(new Position(16, 25), "or (U)nmortage properties?", "#FFFFFF");
+        graphics.refresh();
+
+        KeyStroke key;
+        char choice;
+        do {
+            key = graphics.getScreen().pollInput();
+            choice = (key != null) ? Character.toLowerCase(key.getCharacter()) : ' ';
+        } while (choice != 'r' && choice != 'm' && choice != 'u');
+
+        if (choice == 'r') {
+            dice.roll();
+            int firstRoll = dice.getRoll1();
+            int secondRoll = dice.getRoll2();
+            wait(2000);
+
+            if (currentPlayer.isInJail()) {
+                handleInJail(currentPlayer, firstRoll, secondRoll);
+            }
+
+            if (!currentPlayer.isInJail()) {
+                graphics.drawText(new Position(16, 26), "You rolled a " + (firstRoll + secondRoll) + " (" + firstRoll + "+" + secondRoll + ")!", "#FFFFFF");
+                graphics.refresh();
+                wait(2500);
+                Position oldPlayerPosition = currentPlayer.getPosition();
+                this.movePlayer(currentPlayer, firstRoll + secondRoll);
+                graphics.redrawPlayer(oldPlayerPosition, currentPlayer);
+                graphics.refresh();
+                graphics.drawText(new Position(16, 28), "You landed on " + getLandingName(currentPlayer) + "!", "#FFFFFF");
+                this.handleBoardPosition(currentPlayer);
+                graphics.drawText(new Position(72, 10), "Player" + currentPlayer.getName() + " money:" + currentPlayer.getMoney(), "#FFFFFF");
+                graphics.drawText(new Position(16, 31), "Turn ended.", "#FFFFFF");
+                graphics.refresh();
+                wait(1500);
+            }
+
+            if (currentPlayer.getMoney() < 0) {
+                currentPlayer.clearProperties();
+                if (currentPlayer.getMoney() < 0) winners.add(players.get(turn % 2));
+            }
+        } else if (choice == 'm') {
+            graphics.drawText(new Position(16, 26), "You chose to mortgage properties.", "#FFFFFF");
             graphics.refresh();
-            wait(2500);
-            Position oldPlayerPosition = currentPlayer.getPosition();
-            this.movePlayer(currentPlayer, firstRoll+secondRoll);
-            graphics.redrawPlayer(oldPlayerPosition, currentPlayer);
-            graphics.refresh();
-            graphics.drawText(new Position(16,26), "You landed on "+getLandingName(currentPlayer)+"!", "#FFFFFF");
-            this.handleBoardPosition(currentPlayer);
-            graphics.drawText(new Position(72,10), "Player" +currentPlayer.getName() + " money:" + currentPlayer.getMoney(), "#FFFFFF");
-            graphics.drawText(new Position(16,31), "Turn ended.", "#FFFFFF");
-            graphics.refresh();
-            wait(1500);
+
+
+            List<IndividualProperty> playerProperties = currentPlayer.getOwnedProperties();
+            if (!playerProperties.isEmpty()) {
+                graphics.drawText(new Position(16, 27), "Select a property to mortgage:", "#FFFFFF");
+                graphics.refresh();
+
+                for (int i = 0; i < playerProperties.size(); i++) {
+                    graphics.drawText(new Position(16, 28 + i), (i + 1) + ". " + playerProperties.get(i).getName(), "#FFFFFF");
+                }
+                graphics.refresh();
+
+                int selectedIndex;
+                do {
+                    KeyStroke key1 = graphics.getScreen().pollInput();
+                    selectedIndex = (key1 != null) ? Character.getNumericValue(key1.getCharacter()) - 1 : -1;
+                } while (selectedIndex < 0 || selectedIndex >= playerProperties.size());
+
+                IndividualProperty selectedProperty = playerProperties.get(selectedIndex);
+                currentPlayer.mortgageProperty(selectedProperty);
+                graphics.drawText(new Position(16, 28 + playerProperties.size()), selectedProperty.getName() + " mortgaged.", "#FFFFFF");
+                graphics.drawText(new Position(72, 10), "Player" + currentPlayer.getName() + " money:" + currentPlayer.getMoney(), "#FFFFFF");
+                graphics.refresh();
+                wait(1500);
+            } else {
+                graphics.drawText(new Position(16, 27), "You don't have any properties to mortgage.", "#FFFFFF");
+                graphics.refresh();
+                wait(1500);
+            }
         }
-        if(currentPlayer.getMoney()<0){
-            currentPlayer.clearProperties();
-            if(currentPlayer.getMoney()<0) winners.add(players.get(turn%2));
+        else if (choice == 'u') {
+            graphics.drawText(new Position(16, 26), "You chose to unmortgage properties.", "#FFFFFF");
+            graphics.refresh();
+
+
+            List<IndividualProperty> mplayerProperties = currentPlayer.getMortgagedProperties();
+            if (!mplayerProperties.isEmpty()) {
+                graphics.drawText(new Position(16, 27), "Select a property to mortgage:", "#FFFFFF");
+                graphics.refresh();
+
+                for (int i = 0; i < mplayerProperties.size(); i++) {
+                    graphics.drawText(new Position(16, 28 + i), (i + 1) + ". " + mplayerProperties.get(i).getName(), "#FFFFFF");
+                }
+                graphics.refresh();
+
+                int selectedIndex;
+                do {
+                    KeyStroke key1 = graphics.getScreen().pollInput();
+                    selectedIndex = (key1 != null) ? Character.getNumericValue(key1.getCharacter()) - 1 : -1;
+                } while (selectedIndex < 0 || selectedIndex >= mplayerProperties.size());
+
+                IndividualProperty selectedProperty = mplayerProperties.get(selectedIndex);
+                currentPlayer.unmortgageProperty(selectedProperty);
+                graphics.drawText(new Position(16, 28 + mplayerProperties.size()), selectedProperty.getName() + " unmortgaged.", "#FFFFFF");
+                graphics.drawText(new Position(72, 10), "Player" + currentPlayer.getName() + " money:" + currentPlayer.getMoney(), "#FFFFFF");
+                graphics.refresh();
+                wait(1500);
+            } else {
+                graphics.drawText(new Position(16, 27), "You don't have any properties to unmortgage.", "#FFFFFF");
+                graphics.refresh();
+                wait(1500);
+            }
         }
+
         turn++;
         totalTurns++;
-        if(totalTurns == 50){
+        if (totalTurns == 50) {
             calculateWinners();
         }
     }
@@ -246,13 +341,15 @@ public class BoardGame {
                         }
                     }
                 } else {
+                    Player otherPlayer = house.getOwner();
+                    int totalRent = 0;
                     if (house.getOwner() != player) {
-                        Player otherPlayer = house.getOwner();
+                        if (!house.isMortgaged()) {
+                            String group = house.getGroup();
+                            int playerPropertiesInGroup = getPlayerHousesInGroup(otherPlayer, group);
+                            totalRent = playerPropertiesInGroup * house.calculateRent();
+                        }
 
-                        String group = house.getGroup();
-                        int playerPropertiesInGroup = getPlayerHousesInGroup(otherPlayer, group);
-
-                        int totalRent = playerPropertiesInGroup * house.calculateRent();
 
                         if (player.getMoney() >= totalRent) {
                             graphics.drawText(new Position(16, 27), "You have to pay " + totalRent + " to Player " + house.getOwner().getName() + ".", "#FFFFFF");

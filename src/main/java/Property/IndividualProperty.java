@@ -9,6 +9,7 @@ public class IndividualProperty extends Cell implements MonopolyProperty{
     private int rent;
     private Player owner;
     private String group;
+    private boolean isMortgaged = false;
 
 
     public IndividualProperty(String name, int index, Position position, int price, int rent, String group) {
@@ -47,5 +48,23 @@ public class IndividualProperty extends Cell implements MonopolyProperty{
     }
     public void setGroup(String group) {
         this.group = group;
+    }
+    public boolean isMortgaged() {
+        return isMortgaged;
+    }
+
+    public int getMortgageValue() {
+       return price / 4;
+    }
+
+    public void setMortgaged(boolean mortgaged) {
+        isMortgaged = true;
+    }
+    public int getUnmortgageValue() {
+        return price * 3 / 4;
+    }
+
+    public void setUnmortgaged() {
+        isMortgaged = false;
     }
 }
