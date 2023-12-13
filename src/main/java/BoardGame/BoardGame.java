@@ -268,7 +268,8 @@ public class BoardGame {
         else if (choice == 'c'){
             graphics.drawText(new Position(16, 27), "You chose to change properties.", "#FFFFFF");
             graphics.refresh();
-
+            IndividualProperty selectedProperty2 = null;
+            IndividualProperty selectedProperty = null;
 
             List<IndividualProperty> playerProperties = currentPlayer.getOwnedProperties();
             List<IndividualProperty> otherplayerProperties = otherPlayer.getOwnedProperties();
@@ -285,7 +286,7 @@ public class BoardGame {
                     selectedIndex = (key1 != null) ? Character.getNumericValue(key1.getCharacter()) - 1 : -1;
                 } while (selectedIndex < 0 || selectedIndex >= playerProperties.size());
 
-                IndividualProperty selectedProperty = playerProperties.get(selectedIndex);
+                selectedProperty = playerProperties.get(selectedIndex);
                 for (int i = 0; i < otherplayerProperties.size(); i++) {
                     graphics.drawText(new Position(30, 29 + i), (i + 1) + ". " + otherplayerProperties.get(i).getName(), "#FFFFFF");
                 }
@@ -297,13 +298,45 @@ public class BoardGame {
                     selectedIndex1 = (key1 != null) ? Character.getNumericValue(key1.getCharacter()) - 1 : -1;
                 } while (selectedIndex1 < 0 || selectedIndex1 >= otherplayerProperties.size());
 
-                IndividualProperty selectedProperty2 = otherplayerProperties.get(selectedIndex1);
+                selectedProperty2 = otherplayerProperties.get(selectedIndex1);
 
             }
+            graphics.drawText(new Position(16, 40), "Do you want to accept the trade? (y/n)", "#FFFFFF");
+            graphics.refresh();
+
+            KeyStroke acceptKey;
+            do {
+                acceptKey = graphics.getScreen().pollInput();
+            } while (acceptKey == null || (acceptKey.getCharacter() != 'y' && acceptKey.getCharacter() != 'n'));
+
+            if (acceptKey.getCharacter() == 'y') {
+                
+                currentPlayer.removeProperty(selectedProperty);
+                currentPlayer.addProperty(selectedProperty2);
+
+                otherPlayer.removeProperty(selectedProperty2);
+                otherPlayer.addProperty(selectedProperty);
+
+                graphics.drawText(new Position(16, 42), "Trade successful!", "#FFFFFF");
+                graphics.refresh();
+            } else {
+                // Other player declined the trade
+                graphics.drawText(new Position(16, 42), "Trade declined.", "#FFFFFF");
+                graphics.refresh();
+            }
+
 
             playTurn();
             graphics.refresh();
         }
+        graphics.drawText(new Position(16, 30), "Press Enter to continue", "#FFFFFF");
+        graphics.refresh();
+
+        while (true) {
+            KeyStroke keyStroke = graphics.getScreen().pollInput();
+            if (keyStroke != null && keyStroke.getKeyType() == KeyType.Enter) {
+                break;
+            }
 
         turn++;
         totalTurns++;
@@ -615,37 +648,37 @@ public class BoardGame {
                     case ' ':
                         break;
                     case '@':
-                        this.graphics.drawChar(new Positions.Position(x,y),'█', "#8C573C");
+                        this.graphics.drawChar(new Position(x,y),'█', "#8C573C");
                         break;
                     case '!':
-                        this.graphics.drawChar(new Positions.Position(x,y),'█', "#B5DFF9");
+                        this.graphics.drawChar(new Position(x,y),'█', "#B5DFF9");
                         break;
                     case '.':
-                        this.graphics.drawChar(new Positions.Position(x,y),'█', "#C94893");
+                        this.graphics.drawChar(new Position(x,y),'█', "#C94893");
                         break;
                     case ',':
-                        this.graphics.drawChar(new Positions.Position(x,y),'█', "#DF993E");
+                        this.graphics.drawChar(new Position(x,y),'█', "#DF993E");
                         break;
                     case '-':
-                        this.graphics.drawChar(new Positions.Position(x,y),'█', "#D93831");
+                        this.graphics.drawChar(new Position(x,y),'█', "#D93831");
                         break;
                     case ';':
-                        this.graphics.drawChar(new Positions.Position(x,y),'█', "#FCF150");
+                        this.graphics.drawChar(new Position(x,y),'█', "#FCF150");
                         break;
                     case '/':
-                        this.graphics.drawChar(new Positions.Position(x,y),'█', "#55AE63");
+                        this.graphics.drawChar(new Position(x,y),'█', "#55AE63");
                         break;
                     case '+':
-                        this.graphics.drawChar(new Positions.Position(x,y),'█', "#300BB5");
+                        this.graphics.drawChar(new Position(x,y),'█', "#300BB5");
                         break;
                     case ':':
-                        this.graphics.drawChar(new Positions.Position(x,y),'█', "#BEAAAA");
+                        this.graphics.drawChar(new Position(x,y),'█', "#BEAAAA");
                         break;
                     case '<':
-                        this.graphics.drawChar(new Positions.Position(x,y),'^', "#FFFF00");
+                        this.graphics.drawChar(new Position(x,y),'^', "#FFFF00");
                         break;
                     default:
-                        this.graphics.drawChar(new Positions.Position(x,y),c, "#FFFFFF");
+                        this.graphics.drawChar(new Position(x,y),c, "#FFFFFF");
                         break;
                 }
             }

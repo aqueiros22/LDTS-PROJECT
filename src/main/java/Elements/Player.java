@@ -195,4 +195,11 @@ public class Player{
     public void setMoney(int money) {
         this.money = money;
     }
+    public void addProperty(IndividualProperty property) {
+        ownedProperties.add(property);
+    }
+
+    public void removeProperty(IndividualProperty property) {
+        ownedProperties.remove(property);
+    }
 }
