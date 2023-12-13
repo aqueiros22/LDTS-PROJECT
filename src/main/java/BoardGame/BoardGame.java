@@ -158,11 +158,31 @@ public class BoardGame {
                 graphics.refresh();
                 wait(1500);
             }
+            graphics.drawText(new Position(16, 30), "Press Enter to continue", "#FFFFFF");
+            graphics.refresh();
+
+            while (true) {
+                KeyStroke keyStroke = graphics.getScreen().pollInput();
+                if (keyStroke != null && keyStroke.getKeyType() == KeyType.Enter) {
+                    break;
+                }
+            }
+
+            graphics.drawText(new Position(16, 27), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 28), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 29), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 30), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 31), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 32), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 33), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 34), "                                                                     ", "#FFFFFF");
+
+            playTurn();
+            graphics.refresh();
         }
         else if (choice == 'u') {
             graphics.drawText(new Position(16, 27), "You chose to unmortgage properties.", "#FFFFFF");
             graphics.refresh();
-
 
             List<IndividualProperty> mplayerProperties = currentPlayer.getMortgagedProperties();
             if (!mplayerProperties.isEmpty()) {
@@ -182,7 +202,7 @@ public class BoardGame {
 
                 IndividualProperty selectedProperty = mplayerProperties.get(selectedIndex);
                 currentPlayer.unmortgageProperty(selectedProperty);
-                graphics.drawText(new Position(16, 29 + mplayerProperties.size()), selectedProperty.getName() + " unmortgaged.", "#FFFFFF");
+                graphics.drawText(new Position(16, 29 + selectedIndex), "                                     ", "#FFFFFF");
                 graphics.drawText(new Position(72, 10), "Player" + currentPlayer.getName() + " money:" + currentPlayer.getMoney(), "#FFFFFF");
                 graphics.refresh();
                 wait(1500);
@@ -191,6 +211,28 @@ public class BoardGame {
                 graphics.refresh();
                 wait(1500);
             }
+
+            graphics.drawText(new Position(16, 30), "Press Enter to continue", "#FFFFFF");
+            graphics.refresh();
+
+            while (true) {
+                KeyStroke keyStroke = graphics.getScreen().pollInput();
+                if (keyStroke != null && keyStroke.getKeyType() == KeyType.Enter) {
+                    break;
+                }
+            }
+
+            graphics.drawText(new Position(16, 27), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 28), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 29), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 30), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 31), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 32), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 33), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 34), "                                                                     ", "#FFFFFF");
+
+            playTurn();
+            graphics.refresh();
         }
 
         turn++;
