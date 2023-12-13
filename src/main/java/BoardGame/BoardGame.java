@@ -166,7 +166,7 @@ public class BoardGame {
 
             List<IndividualProperty> mplayerProperties = currentPlayer.getMortgagedProperties();
             if (!mplayerProperties.isEmpty()) {
-                graphics.drawText(new Position(16, 28), "Select a property to mortgage:", "#FFFFFF");
+                graphics.drawText(new Position(16, 28), "Select a property to unmortgage:", "#FFFFFF");
                 graphics.refresh();
 
                 for (int i = 0; i < mplayerProperties.size(); i++) {
@@ -548,6 +548,11 @@ public class BoardGame {
                 int x = property.getPosition().getX()+4;
                 int y = property.getPosition().getY()+2;
                 this.graphics.drawChar(new Position(x,y), owner.getName().charAt(0), "#FF8FF4");
+            }
+            if(property.isMortgaged()){
+                int x = property.getPosition().getX()-7;
+                int y = property.getPosition().getY()+2;
+                this.graphics.drawChar(new Position(x,y), 'M', "#FFFF00");
             }
         }
         this.graphics.refresh();

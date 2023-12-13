@@ -58,13 +58,9 @@ public class IndividualProperty extends Cell implements MonopolyProperty{
     }
 
     public void setMortgaged(boolean mortgaged) {
-        isMortgaged = true;
+        isMortgaged = mortgaged;
     }
     public int getUnmortgageValue() {
         return price * 3 / 4;
-    }
-
-    public void setUnmortgaged() {
-        isMortgaged = false;
     }
 }
