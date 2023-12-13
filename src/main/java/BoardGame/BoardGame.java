@@ -18,6 +18,7 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Scanner;
 
 public class BoardGame {
     private final LanternaGUI graphics;
@@ -27,6 +28,7 @@ public class BoardGame {
     private int totalTurns;
     private List<Player> winners = new ArrayList<>();
     private final Dice dice = new Dice();
+    private int maxTurns;
 
     public BoardGame(LanternaGUI graphics) {
         this.graphics = graphics;
@@ -36,7 +38,35 @@ public class BoardGame {
         this.players.add(p1);
         this.players.add(p2);
         this.turn = 0;
-        this.totalTurns = 0;
+        this.maxTurns = getUserInputForMaxTurns();
+    }
+    private int getUserInputForMaxTurns() {
+        int maxTurns = 0;
+        try {
+            graphics.drawText(new Position(16, 21), "Enter the number of turns you want to play:", "#FFFFFF");
+            graphics.refresh();
+
+            StringBuilder inputStringBuilder = new StringBuilder();
+            KeyStroke key;
+            char keyChar;
+
+            do {
+                key = graphics.getScreen().pollInput();
+                keyChar = (key != null) ? key.getCharacter() : 0;
+
+                if (Character.isDigit(keyChar)) {
+                    inputStringBuilder.append(keyChar);
+                    graphics.drawText(new Position(16, 23), inputStringBuilder.toString(), "#FFFFFF");
+                    graphics.refresh();
+                }
+            } while (keyChar != '\n');
+
+            maxTurns = Integer.parseInt(inputStringBuilder.toString().trim());
+        } catch (IOException e) {
+            e.printStackTrace(); // Handle the exception as needed
+        }
+
+        return maxTurns;
     }
 
     public int getPlayerHousesInGroup(Player player, String groupName) {
@@ -237,7 +267,7 @@ public class BoardGame {
 
         turn++;
         totalTurns++;
-        if (totalTurns == 50) {
+        if (totalTurns == maxTurns) {
             calculateWinners();
         }
     }
