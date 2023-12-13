@@ -104,6 +104,7 @@ public class BoardGame {
 
     public void playTurn() throws IOException {
         Player currentPlayer = players.get(turn % 2);
+        Player otherPlayer = players.get((turn + 1) % 2);
         Parking parking = (Parking) this.board.getSpecials().get(4);
         graphics.drawText(new Position(16, 21), "It's Player " + currentPlayer.getName() + "'s turn!", "#FFFFFF");
         graphics.drawText(new Position(7, 5), ""+parking.getParkingMoney()+"", "#FFFFFF");
@@ -111,8 +112,8 @@ public class BoardGame {
         graphics.refresh();
 
 
-        graphics.drawText(new Position(16, 24), "Do you want to (R)oll the dice, (M)ortgage properties", "#FFFFFF");
-        graphics.drawText(new Position(16, 25), "or (U)nmortage properties?", "#FFFFFF");
+        graphics.drawText(new Position(16, 24), "Do you want to (R)oll the dice, (M)ortgage properties,", "#FFFFFF");
+        graphics.drawText(new Position(16, 25), " (U)nmortage properties or (C)hange properties?", "#FFFFFF");
         graphics.refresh();
 
         KeyStroke key;
@@ -120,7 +121,7 @@ public class BoardGame {
         do {
             key = graphics.getScreen().pollInput();
             choice = (key != null) ? Character.toLowerCase(key.getCharacter()) : ' ';
-        } while (choice != 'r' && choice != 'm' && choice != 'u');
+        } while (choice != 'r' && choice != 'm' && choice != 'u' && choice != 'c');
 
         if (choice == 'r') {
             dice.roll();
@@ -260,6 +261,45 @@ public class BoardGame {
             graphics.drawText(new Position(16, 32), "                                                                     ", "#FFFFFF");
             graphics.drawText(new Position(16, 33), "                                                                     ", "#FFFFFF");
             graphics.drawText(new Position(16, 34), "                                                                     ", "#FFFFFF");
+
+            playTurn();
+            graphics.refresh();
+        }
+        else if (choice == 'c'){
+            graphics.drawText(new Position(16, 27), "You chose to change properties.", "#FFFFFF");
+            graphics.refresh();
+
+
+            List<IndividualProperty> playerProperties = currentPlayer.getOwnedProperties();
+            List<IndividualProperty> otherplayerProperties = otherPlayer.getOwnedProperties();
+
+            if (!playerProperties.isEmpty() && !otherplayerProperties.isEmpty()) {
+                for (int i = 0; i < playerProperties.size(); i++) {
+                    graphics.drawText(new Position(16, 29 + i), (i + 1) + ". " + playerProperties.get(i).getName(), "#FFFFFF");
+                }
+                graphics.refresh();
+
+                int selectedIndex;
+                do {
+                    KeyStroke key1 = graphics.getScreen().pollInput();
+                    selectedIndex = (key1 != null) ? Character.getNumericValue(key1.getCharacter()) - 1 : -1;
+                } while (selectedIndex < 0 || selectedIndex >= playerProperties.size());
+
+                IndividualProperty selectedProperty = playerProperties.get(selectedIndex);
+                for (int i = 0; i < otherplayerProperties.size(); i++) {
+                    graphics.drawText(new Position(30, 29 + i), (i + 1) + ". " + otherplayerProperties.get(i).getName(), "#FFFFFF");
+                }
+                graphics.refresh();
+
+                int selectedIndex1;
+                do {
+                    KeyStroke key1 = graphics.getScreen().pollInput();
+                    selectedIndex1 = (key1 != null) ? Character.getNumericValue(key1.getCharacter()) - 1 : -1;
+                } while (selectedIndex1 < 0 || selectedIndex1 >= otherplayerProperties.size());
+
+                IndividualProperty selectedProperty2 = otherplayerProperties.get(selectedIndex1);
+
+            }
 
             playTurn();
             graphics.refresh();
