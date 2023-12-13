@@ -337,7 +337,7 @@ public class BoardGame {
             if (keyStroke != null && keyStroke.getKeyType() == KeyType.Enter) {
                 break;
             }
-
+        }
         turn++;
         totalTurns++;
         if (totalTurns == maxTurns) {
