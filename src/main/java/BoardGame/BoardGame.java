@@ -200,16 +200,7 @@ public class BoardGame {
                     break;
                 }
             }
-
-            graphics.drawText(new Position(16, 27), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 28), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 29), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 30), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 31), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 32), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 33), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 34), "                                                                     ", "#FFFFFF");
-
+            drawBoard();
             playTurn();
             graphics.refresh();
         } else if (choice == 'u') {
@@ -253,16 +244,7 @@ public class BoardGame {
                     break;
                 }
             }
-
-            graphics.drawText(new Position(16, 27), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 28), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 29), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 30), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 31), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 32), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 33), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 34), "                                                                     ", "#FFFFFF");
-
+            drawBoard();
             playTurn();
             graphics.refresh();
         } else if (choice == 'c') {
@@ -338,18 +320,7 @@ public class BoardGame {
                     break;
                 }
             }
-            graphics.drawText(new Position(16, 27), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 28), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 29), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 30), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 31), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 32), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 33), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 34), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 40), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 42), "                                                                     ", "#FFFFFF");
-            graphics.drawText(new Position(16, 43), "                                                                     ", "#FFFFFF");
-
+            drawBoard();
             playTurn();
             graphics.refresh();
         }
