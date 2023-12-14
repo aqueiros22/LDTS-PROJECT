@@ -281,31 +281,46 @@ public class BoardGame {
                 } while (selectedIndex1 < 0 || selectedIndex1 >= otherplayerProperties.size());
 
                 selectedProperty2 = otherplayerProperties.get(selectedIndex1);
+                graphics.drawText(new Position(16, 40), "Do Player "+ otherPlayer.getName() + " want to accept the trade? (y/n)", "#FFFFFF");
+                graphics.refresh();
+
+                KeyStroke acceptKey;
+                do {
+                    acceptKey = graphics.getScreen().pollInput();
+                } while (acceptKey == null || (acceptKey.getCharacter() != 'y' && acceptKey.getCharacter() != 'n'));
+
+                if (acceptKey.getCharacter() == 'y') {
+
+                    currentPlayer.removeProperty(selectedProperty);
+                    currentPlayer.addProperty(selectedProperty2);
+                    selectedProperty2.setOwner(currentPlayer);
+
+                    otherPlayer.removeProperty(selectedProperty2);
+                    otherPlayer.addProperty(selectedProperty);
+                    selectedProperty.setOwner(otherPlayer);
+
+                    graphics.drawText(new Position(16, 42), "Trade successful!", "#FFFFFF");
+                    graphics.refresh();
+                } else {
+                    graphics.drawText(new Position(16, 42), "Trade declined.", "#FFFFFF");
+                    graphics.refresh();
+                }
 
             }
-            graphics.drawText(new Position(16, 40), "Do Player "+ otherPlayer.getName() + " want to accept the trade? (y/n)", "#FFFFFF");
-            graphics.refresh();
-
-            KeyStroke acceptKey;
-            do {
-                acceptKey = graphics.getScreen().pollInput();
-            } while (acceptKey == null || (acceptKey.getCharacter() != 'y' && acceptKey.getCharacter() != 'n'));
-
-            if (acceptKey.getCharacter() == 'y') {
-
-                currentPlayer.removeProperty(selectedProperty);
-                currentPlayer.addProperty(selectedProperty2);
-                selectedProperty2.setOwner(currentPlayer);
-
-                otherPlayer.removeProperty(selectedProperty2);
-                otherPlayer.addProperty(selectedProperty);
-                selectedProperty.setOwner(otherPlayer);
-
-                graphics.drawText(new Position(16, 42), "Trade successful!", "#FFFFFF");
+            else if(playerProperties.isEmpty() && !otherplayerProperties.isEmpty()){
+                graphics.drawText(new Position(16, 28), "You don't have any properties to trade.", "#FFFFFF");
                 graphics.refresh();
-            } else {
-                graphics.drawText(new Position(16, 42), "Trade declined.", "#FFFFFF");
+                wait(1500);
+            }
+            else if(!playerProperties.isEmpty() && otherplayerProperties.isEmpty()){
+                graphics.drawText(new Position(16, 28), "The other player doesn't have any properties to trade.", "#FFFFFF");
                 graphics.refresh();
+                wait(1500);
+            }
+            else{
+                graphics.drawText(new Position(16, 28), "Neither of you have any properties to trade.", "#FFFFFF");
+                graphics.refresh();
+                wait(1500);
             }
 
             graphics.drawText(new Position(16, 43), "Press Enter to continue", "#FFFFFF");
