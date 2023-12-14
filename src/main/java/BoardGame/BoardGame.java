@@ -157,6 +157,8 @@ public class BoardGame {
                 currentPlayer.clearProperties();
                 if (currentPlayer.getMoney() < 0) winners.add(players.get(turn % 2));
             }
+            turn++;
+            totalTurns++;
         } else if (choice == 'm') {
             graphics.drawText(new Position(16, 27), "You chose to mortgage properties.", "#FFFFFF");
             graphics.refresh();
@@ -351,8 +353,7 @@ public class BoardGame {
             playTurn();
             graphics.refresh();
         }
-            turn++;
-            totalTurns++;
+
             if (totalTurns == maxTurns) {
                 calculateWinners();
             }
