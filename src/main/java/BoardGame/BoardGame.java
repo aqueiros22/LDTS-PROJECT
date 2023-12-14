@@ -704,12 +704,16 @@ public class BoardGame {
         for(IndividualProperty property : board.getProperties()){
             if(property.isMortgaged() || !property.isMortgaged()){
                 if (property.getOwner() == null){
-                    continue;
+                    int x = property.getPosition().getX() + 4;
+                    int y = property.getPosition().getY() + 2;
+                    this.graphics.drawChar(new Position(x, y), ' ', "#FF8FF4");
                 }
-                Player owner = property.getOwner();
-                int x = property.getPosition().getX()+4;
-                int y = property.getPosition().getY()+2;
-                this.graphics.drawChar(new Position(x,y), owner.getName().charAt(0), "#FF8FF4");
+                else {
+                    Player owner = property.getOwner();
+                    int x = property.getPosition().getX() + 4;
+                    int y = property.getPosition().getY() + 2;
+                    this.graphics.drawChar(new Position(x, y), owner.getName().charAt(0), "#FF8FF4");
+                }
             }
             if(property.isMortgaged()){
                 int x = property.getPosition().getX()-7;
