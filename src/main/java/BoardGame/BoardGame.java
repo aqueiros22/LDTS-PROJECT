@@ -107,7 +107,7 @@ public class BoardGame {
         Player otherPlayer = players.get((turn + 1) % 2);
         Parking parking = (Parking) this.board.getSpecials().get(4);
         graphics.drawText(new Position(16, 21), "It's Player " + currentPlayer.getName() + "'s turn!", "#FFFFFF");
-        graphics.drawText(new Position(7, 5), ""+parking.getParkingMoney()+"", "#FFFFFF");
+        graphics.drawText(new Position(7, 5), "" + parking.getParkingMoney() + "", "#FFFFFF");
         graphics.drawText(new Position(72, 10), "Player" + currentPlayer.getName() + " money:" + currentPlayer.getMoney(), "#FFFFFF");
         graphics.refresh();
 
@@ -210,8 +210,7 @@ public class BoardGame {
 
             playTurn();
             graphics.refresh();
-        }
-        else if (choice == 'u') {
+        } else if (choice == 'u') {
             graphics.drawText(new Position(16, 27), "You chose to unmortgage properties.", "#FFFFFF");
             graphics.refresh();
 
@@ -264,8 +263,7 @@ public class BoardGame {
 
             playTurn();
             graphics.refresh();
-        }
-        else if (choice == 'c'){
+        } else if (choice == 'c') {
             graphics.drawText(new Position(16, 27), "You chose to change properties.", "#FFFFFF");
             graphics.refresh();
             IndividualProperty selectedProperty2 = null;
@@ -301,7 +299,7 @@ public class BoardGame {
                 selectedProperty2 = otherplayerProperties.get(selectedIndex1);
 
             }
-            graphics.drawText(new Position(16, 40), "Do you want to accept the trade? (y/n)", "#FFFFFF");
+            graphics.drawText(new Position(16, 40), "Do Player "+ otherPlayer.getName() + " want to accept the trade? (y/n)", "#FFFFFF");
             graphics.refresh();
 
             KeyStroke acceptKey;
@@ -310,40 +308,56 @@ public class BoardGame {
             } while (acceptKey == null || (acceptKey.getCharacter() != 'y' && acceptKey.getCharacter() != 'n'));
 
             if (acceptKey.getCharacter() == 'y') {
-                
+
                 currentPlayer.removeProperty(selectedProperty);
                 currentPlayer.addProperty(selectedProperty2);
+                selectedProperty2.setOwner(currentPlayer);
 
                 otherPlayer.removeProperty(selectedProperty2);
                 otherPlayer.addProperty(selectedProperty);
+                selectedProperty.setOwner(otherPlayer);
 
                 graphics.drawText(new Position(16, 42), "Trade successful!", "#FFFFFF");
                 graphics.refresh();
             } else {
-                // Other player declined the trade
                 graphics.drawText(new Position(16, 42), "Trade declined.", "#FFFFFF");
                 graphics.refresh();
             }
 
+            graphics.drawText(new Position(16, 43), "Press Enter to continue", "#FFFFFF");
+            graphics.refresh();
+
+
+            ;
+
+            while (true) {
+                KeyStroke keyStroke = graphics.getScreen().pollInput();
+                if (keyStroke != null && keyStroke.getKeyType() == KeyType.Enter) {
+                    break;
+                }
+            }
+            graphics.drawText(new Position(16, 27), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 28), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 29), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 30), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 31), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 32), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 33), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 34), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 40), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 42), "                                                                     ", "#FFFFFF");
+            graphics.drawText(new Position(16, 43), "                                                                     ", "#FFFFFF");
 
             playTurn();
             graphics.refresh();
         }
-        graphics.drawText(new Position(16, 30), "Press Enter to continue", "#FFFFFF");
-        graphics.refresh();
-
-        while (true) {
-            KeyStroke keyStroke = graphics.getScreen().pollInput();
-            if (keyStroke != null && keyStroke.getKeyType() == KeyType.Enter) {
-                break;
+            turn++;
+            totalTurns++;
+            if (totalTurns == maxTurns) {
+                calculateWinners();
             }
         }
-        turn++;
-        totalTurns++;
-        if (totalTurns == maxTurns) {
-            calculateWinners();
-        }
-    }
+
 
     public String getLandingName(Player player){
         int index= player.getIndex();
@@ -688,7 +702,10 @@ public class BoardGame {
         this.graphics.drawChar(p1, '1', "#FF8FF4");
         this.graphics.drawChar(p2, '2', "#FF8FF4");
         for(IndividualProperty property : board.getProperties()){
-            if(property.getOwner()!=null){
+            if(property.isMortgaged() || !property.isMortgaged()){
+                if (property.getOwner() == null){
+                    continue;
+                }
                 Player owner = property.getOwner();
                 int x = property.getPosition().getX()+4;
                 int y = property.getPosition().getY()+2;
@@ -699,6 +716,12 @@ public class BoardGame {
                 int y = property.getPosition().getY()+2;
                 this.graphics.drawChar(new Position(x,y), 'M', "#FFFF00");
             }
+            if(!property.isMortgaged()){
+                int x = property.getPosition().getX()-7;
+                int y = property.getPosition().getY()+2;
+                this.graphics.drawChar(new Position(x,y), ' ', "#FFFF00");
+            }
+
         }
         this.graphics.refresh();
     }
