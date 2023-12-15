@@ -28,6 +28,7 @@ public class BoardGame {
     private int totalTurns;
     private List<Player> winners = new ArrayList<>();
     private final Dice dice = new Dice();
+
     private int maxTurns;
 
     public BoardGame(LanternaGUI graphics) {
@@ -38,9 +39,9 @@ public class BoardGame {
         this.players.add(p1);
         this.players.add(p2);
         this.turn = 0;
-        this.maxTurns = getUserInputForMaxTurns();
+        this.maxTurns = 20; //Default value in order for the tests to work
     }
-    private int getUserInputForMaxTurns() {
+    public void getUserInputForMaxTurns() {
         int maxTurns = 0;
         try {
             graphics.drawText(new Position(16, 21), "Enter the number of turns you want to play:", "#FFFFFF");
@@ -65,8 +66,8 @@ public class BoardGame {
         } catch (IOException e) {
             e.printStackTrace(); // Handle the exception as needed
         }
+        setMaxTurns(maxTurns);
 
-        return maxTurns;
     }
 
     public int getPlayerHousesInGroup(Player player, String groupName) {
@@ -715,6 +716,10 @@ public class BoardGame {
 
         }
         this.graphics.refresh();
+    }
+
+    public void setMaxTurns(int maxTurns) {
+        this.maxTurns = maxTurns;
     }
 }
 

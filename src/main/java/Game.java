@@ -28,6 +28,7 @@ public class Game {
         this.state = new MainMenuState(new MainMenu());
     }
     public void run() throws IOException{
+        int f =0;
         while (this.state!=null){
             if(this.state instanceof MainMenuState){
                 GUI.ACTION act = gui.getNextAction();
@@ -60,6 +61,10 @@ public class Game {
             if(this.state instanceof GameState){
                 GameState gs = (GameState) state;
                 BoardGame game = gs.getMod();
+                if(f==0){
+                    game.getUserInputForMaxTurns();
+                    f=1;
+                }
                 game.drawBoard();
                 game.playTurn();
                 if(game.getWinners().size()>0){
