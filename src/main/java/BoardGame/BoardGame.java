@@ -20,7 +20,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 
-public class BoardGame {
+public class    BoardGame {
     private final LanternaGUI graphics;
     private Board board;
     private List<Player> players = new ArrayList<>();

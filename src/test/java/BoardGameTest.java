@@ -59,7 +59,7 @@ class BoardGameTest {
 
         // Verify that drawText and refresh methods are called as expected
         verify(graphics, times(1)).drawText(
-                eq(new Position(16,27)),
+                eq(new Position(16,20)),
                 eq("You receive 200!"),
                 eq("#FFFFFF")
         );
@@ -75,7 +75,7 @@ class BoardGameTest {
 
         boardGame.handleInJail(player, 1, 2);
 
-        verify(graphics, times(1)).drawText(eq(new Position(16, 22)), eq("You use a card to leave jail!"), eq("#FFFFFF"));
+        verify(graphics, times(1)).drawText(eq(new Position(16, 21)), eq("You use a card to leave jail!"), eq("#FFFFFF"));
         verify(graphics, times(1)).refresh();
         verify(player, times(1)).incrementOutOfJailCards(-1);
         verify(player, times(1)).setInJail(false);
@@ -89,7 +89,7 @@ class BoardGameTest {
 
         boardGame.handleInJail(player, 1, 2);
 
-        verify(graphics, times(1)).drawText(eq(new Position(16, 22)), eq("You have spent 3 turns in jail. You are now free!"), eq("#FFFFFF"));
+        verify(graphics, times(1)).drawText(eq(new Position(16, 21)), eq("You have spent 3 turns in jail. You are now free!"), eq("#FFFFFF"));
         verify(graphics, times(1)).refresh();
         verify(player, times(1)).setInJail(false);
         verify(player, times(1)).resetJailCount();
@@ -103,7 +103,7 @@ class BoardGameTest {
 
         boardGame.handleInJail(player, 3, 3);
 
-        verify(graphics, times(1)).drawText(eq(new Position(16, 22)), eq("You rolled a double, you are free from jail!"), eq("#FFFFFF"));
+        verify(graphics, times(1)).drawText(eq(new Position(16, 21)), eq("You rolled a double, you are free from jail!"), eq("#FFFFFF"));
         verify(graphics, times(1)).refresh();
         verify(player, times(1)).setInJail(false);
         verify(player, times(1)).resetJailCount();
