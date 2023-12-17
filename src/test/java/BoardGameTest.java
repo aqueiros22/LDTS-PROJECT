@@ -109,6 +109,35 @@ class BoardGameTest {
         verify(player, times(1)).resetJailCount();
     }
 
+    @Test
+    public void testWait() {
+        BoardGame boardGame = new BoardGame(graphics);
 
+        long startTime = System.currentTimeMillis();
+        int waitTime = 1000;
+
+        boardGame.wait(waitTime);
+
+        long endTime = System.currentTimeMillis();
+        long elapsedTime = endTime - startTime;
+
+        long acceptableError = 50;
+
+        assertTrue(elapsedTime >= (waitTime - acceptableError));
+        assertTrue(elapsedTime <= (waitTime + acceptableError));
+    }
+
+    @Test
+    public void testGetLandingName() {
+        BoardGame boardGame = new BoardGame(graphics);
+
+        Player playerSpecial = new Player("1", new Position(98, 61));
+        playerSpecial.setIndex(4);
+        assertEquals("CHANCE", boardGame.getLandingName(playerSpecial));
+
+        Player playerHouse = new Player("2", new Position(98, 61));
+        playerHouse.setIndex(2);
+        assertEquals("BIBLIOTECA", boardGame.getLandingName(playerHouse));
+    }
 }
 
