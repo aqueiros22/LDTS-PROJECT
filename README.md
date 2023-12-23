@@ -51,9 +51,6 @@ O uso do padrão **composite** no nosso design atual permitiu-nos:
 - Se quisermos expandir, isto é, adicionar mais leafs ou composites será simples.
 
 
-A figura seguinte mostra o diagrama de classes, os seus relacionamentos e as operações e atributos das classes. 
-
-![image](https://github.com/FEUP-LDTS-2023/project-l03gr04/assets/145542732/98230dd5-68ab-45b4-9a2b-ad6ec6c07d26)
 
 #### É NECESSÁRIA A DISTINÇÃO DO ESTADO ATUAL DO JOGO PARA DETERMINAR A PRÓXIMA AÇÃO
 
@@ -66,12 +63,8 @@ Nós aplicamos o padrão **state**. Este permite que o jogo altere o seu comport
 
 **Implementação**
 
-A figura seguinte mostra como as funções do padrão foram mapeadas para as classes de aplicação.
-
-
-
-
 As classes podem ser encontradas nos seguintes ficheiros:
+
 [State] - (https://github.com/FEUP-LDTS-2023/project-l03gr04/blob/final-delivery/src/main/java/State/State.java)
 
 [GameState] - (https://github.com/FEUP-LDTS-2023/project-l03gr04/blob/final-delivery/src/main/java/State/GameState.java)
@@ -93,15 +86,18 @@ O uso do padrão **state** no nosso design atual permitiu-nos:
 
 A figura seguinte mostra o diagrama de classes, os seus relacionamentos e as operações e atributos das classes. 
 
+![image](https://github.com/FEUP-LDTS-2023/project-l03gr04/assets/145542732/8f8e091d-a28d-462d-9f69-af17bbc6c2ab)
 
 #### KNOWN CODE SMELLS
 
 ### TESTING
 
-![image](https://github.com/FEUP-LDTS-2023/project-l03gr04/assets/145542732/1720d2b8-7b5a-4990-b8a6-e63dd12cca2d)
+![image](https://github.com/FEUP-LDTS-2023/project-l03gr04/assets/145542732/0ee99332-0492-4bbf-ae76-ead0073da81a)
+
 
 ### SELF-EVALUATION
 
 António Pereira - 33.3 %
 João Lamas - 33.3 %
 Tiago Gonçalves - 33.3 %
+
