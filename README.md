@@ -65,13 +65,13 @@ Nós aplicamos o padrão **state**. Este permite que o jogo altere o seu comport
 
 As classes podem ser encontradas nos seguintes ficheiros:
 
-[State] - (https://github.com/FEUP-LDTS-2023/project-l03gr04/blob/final-delivery/src/main/java/State/State.java)
+[State] (https://github.com/FEUP-LDTS-2023/project-l03gr04/blob/final-delivery/src/main/java/State/State.java)
 
-[GameState] - (https://github.com/FEUP-LDTS-2023/project-l03gr04/blob/final-delivery/src/main/java/State/GameState.java)
+[GameState] (https://github.com/FEUP-LDTS-2023/project-l03gr04/blob/final-delivery/src/main/java/State/GameState.java)
 
-[MainMenuState] - (https://github.com/FEUP-LDTS-2023/project-l03gr04/blob/final-delivery/src/main/java/State/MainMenuState.java)
+[MainMenuState] (https://github.com/FEUP-LDTS-2023/project-l03gr04/blob/final-delivery/src/main/java/State/MainMenuState.java)
 
-[EndState] - (https://github.com/FEUP-LDTS-2023/project-l03gr04/blob/final-delivery/src/main/java/State/EndState.java)
+[EndState] (https://github.com/FEUP-LDTS-2023/project-l03gr04/blob/final-delivery/src/main/java/State/EndState.java)
 
 
 
