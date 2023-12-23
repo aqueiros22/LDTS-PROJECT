@@ -84,12 +84,15 @@ O uso do padrão **state** no nosso design atual permitiu-nos:
 
 - Tornar as transições entre estados explícitas.
 
+![image](https://github.com/FEUP-LDTS-2023/project-l03gr04/assets/145542678/6d7d3208-12b0-4eaa-b146-66eafb26fae8)
+
+
+#### UML DIAGRAM
 
 A figura seguinte mostra o diagrama de classes, os seus relacionamentos e as operações e atributos das classes. 
 
 ![image](https://github.com/FEUP-LDTS-2023/project-l03gr04/assets/145542732/8f8e091d-a28d-462d-9f69-af17bbc6c2ab)
 
-#### KNOWN CODE SMELLS
 
 ### TESTING
 
