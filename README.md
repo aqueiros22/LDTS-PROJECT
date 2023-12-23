@@ -94,7 +94,9 @@ A figura seguinte mostra o diagrama de classes, os seus relacionamentos e as ope
 ![image](https://github.com/FEUP-LDTS-2023/project-l03gr04/assets/145542732/8f8e091d-a28d-462d-9f69-af17bbc6c2ab)
 
 
-### TESTING
+## TESTING
+
+### Screenshot of coverage report
 
 ![image](https://github.com/FEUP-LDTS-2023/project-l03gr04/assets/145542732/0ee99332-0492-4bbf-ae76-ead0073da81a)
 
